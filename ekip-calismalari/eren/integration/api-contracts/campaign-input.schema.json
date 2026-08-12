@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esnafos.local/contracts/campaign-input.schema.json",
+  "title": "EsnafOS Campaign Recommendation Input",
+  "description": "Hafta 2 kampanya girdisi. Görüntü, ML veya tarih-saat-kanal adayları yoksa istek yalnızca ön izleme modunda kullanılabilir.",
+  "type": "object",
+  "required": ["product", "business_settings", "campaign_request"],
+  "properties": {
+    "product": {
+      "type": "object",
+      "required": ["name", "category", "price", "cost", "stock"],
+      "properties": {
+        "name": {"allOf": [{"$ref": "#/$defs/nonBlankString"}, {"maxLength": 160}]},
+        "category": {"allOf": [{"$ref": "#/$defs/nonBlankString"}, {"maxLength": 120}]},
+        "price": {
+          "allOf": [
+            {"$ref": "#/$defs/money"},
+            {"exclusiveMinimum": 0}
+          ]
+        },
+        "cost": {"$ref": "#/$defs/money"},
+        "stock": {"type": "integer", "minimum": 0, "maximum": 1000000000}
+      },
+      "additionalProperties": false
+    },
+    "business_settings": {
+      "type": "object",
+      "required": [
+        "default_profit_target_percentage",
+        "max_automatic_discount_percentage"
+      ],
+      "properties": {
+        "default_profit_target_percentage": {
+          "type": "number",
+          "minimum": -50,
+          "maximum": 100,
+          "default": 0,
+          "description": "Maliyet üzerinden genel kâr hedefi. 0 başa baş noktasıdır."
+        },
+        "max_automatic_discount_percentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 30,
+          "description": "Sistemin kullanıcı onayı olmadan önerebileceği en yüksek indirim yüzdesi."
+        }
+      },
+      "additionalProperties": false
+    },
+    "campaign_request": {
+      "type": "object",
+      "required": [
+        "product_profit_target_percentage",
+        "product_max_automatic_discount_percentage",
+        "goals"
+      ],
+      "properties": {
+        "product_profit_target_percentage": {
+          "type": ["number", "null"],
+          "minimum": -50,
+          "maximum": 100,
+          "description": "Boşsa genel işletme ayarı kullanılır."
+        },
+        "product_max_automatic_discount_percentage": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Boşsa genel işletme ayarı kullanılır."
+        },
+        "goals": {"$ref": "#/$defs/orderedUniqueGoals"},
+        "manual_discount": {
+          "description": "Kullanıcının sistem kararını değiştirmek istediğinde değerlendirilmesi için gönderdiği indirim.",
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["discount_type", "value"],
+              "properties": {
+                "discount_type": {"const": "percentage"},
+                "value": {"type": "integer", "minimum": 0, "maximum": 100}
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["discount_type", "value"],
+              "properties": {
+                "discount_type": {"const": "fixed_amount"},
+                "value": {"$ref": "#/$defs/money"}
+              },
+              "additionalProperties": false
+            },
+            {"type": "null"}
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "image_analysis": {
+      "oneOf": [
+        {"$ref": "#/$defs/imageAnalysis"},
+        {"type": "null"}
+      ]
+    },
+    "ml_prediction": {
+      "oneOf": [
+        {"$ref": "#/$defs/mlPrediction"},
+        {"type": "null"}
+      ]
+    }
+  },
+  "$defs": {
+    "nonBlankString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "money": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9999999999.99,
+      "multipleOf": 0.01,
+      "description": "Backend ile uyumlu, en fazla 12 basamaklı ve iki ondalıklı parasal değer."
+    },
+    "goal": {
+      "type": "object",
+      "required": ["goal", "priority"],
+      "properties": {
+        "goal": {
+          "type": "string",
+          "enum": [
+            "maximize_profit",
+            "clear_stock",
+            "increase_sales",
+            "balanced"
+          ]
+        },
+        "priority": {"type": "integer", "minimum": 1, "maximum": 4}
+      },
+      "additionalProperties": false
+    },
+    "orderedUniqueGoals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "Amaçlar benzersizdir; öncelikler listedeki sırayla 1'den başlar.",
+      "prefixItems": [
+        {
+          "allOf": [
+            {"$ref": "#/$defs/goal"},
+            {"properties": {"priority": {"const": 1}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/goal"},
+            {"properties": {"priority": {"const": 2}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/goal"},
+            {"properties": {"priority": {"const": 3}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/goal"},
+            {"properties": {"priority": {"const": 4}}}
+          ]
+        }
+      ],
+      "items": false,
+      "allOf": [
+        {
+          "contains": {"properties": {"goal": {"const": "maximize_profit"}}},
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {"properties": {"goal": {"const": "clear_stock"}}},
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {"properties": {"goal": {"const": "increase_sales"}}},
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {"properties": {"goal": {"const": "balanced"}}},
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    },
+    "imageAnalysis": {
+      "type": "object",
+      "required": [
+        "photo_quality_score",
+        "light_score",
+        "sharpness_score",
+        "background_score",
+        "product_visibility_score"
+      ],
+      "properties": {
+        "photo_quality_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "light_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "sharpness_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "background_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "product_visibility_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "framing_score": {"type": ["number", "null"], "minimum": 0, "maximum": 100}
+      },
+      "additionalProperties": false
+    },
+    "campaignCandidate": {
+      "type": "object",
+      "required": [
+        "campaign_start",
+        "campaign_end",
+        "share_time",
+        "platform",
+        "predicted_success_probability"
+      ],
+      "properties": {
+        "campaign_start": {"type": "string", "format": "date-time"},
+        "campaign_end": {"type": "string", "format": "date-time"},
+        "share_time": {"type": "string", "format": "date-time"},
+        "platform": {"allOf": [{"$ref": "#/$defs/nonBlankString"}, {"maxLength": 64}]},
+        "predicted_success_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "expected_sales": {"type": ["number", "null"], "minimum": 0, "maximum": 1000000}
+      },
+      "additionalProperties": false
+    },
+    "mlPrediction": {
+      "type": "object",
+      "required": [
+        "sales_potential",
+        "stock_risk",
+        "campaign_success_probability"
+      ],
+      "properties": {
+        "sales_potential": {"allOf": [{"$ref": "#/$defs/nonBlankString"}, {"maxLength": 64}]},
+        "stock_risk": {"allOf": [{"$ref": "#/$defs/nonBlankString"}, {"maxLength": 64}]},
+        "campaign_success_probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "baseline_expected_sales": {"type": ["number", "null"], "minimum": 0, "maximum": 1000000},
+        "campaign_expected_sales": {"type": ["number", "null"], "minimum": 0, "maximum": 1000000},
+        "suggested_goal": {
+          "type": ["string", "null"],
+          "enum": [
+            "maximize_profit",
+            "clear_stock",
+            "increase_sales",
+            "balanced",
+            null
+          ],
+          "description": "ML önerisidir; kullanıcının amaç önceliklerinin yerine geçmez."
+        },
+        "suggested_goal_confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "campaign_candidates": {
+          "description": "Yoksa veya null ise doğrulayıcı ön izleme moduna geçer.",
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {"$ref": "#/$defs/campaignCandidate"}
+            },
+            {"type": "null"}
+          ]
+        }
+      },
+      "dependentRequired": {
+        "suggested_goal": ["suggested_goal_confidence"],
+        "suggested_goal_confidence": ["suggested_goal"]
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["suggested_goal"],
+            "properties": {"suggested_goal": {"type": "null"}}
+          },
+          "then": {
+            "properties": {"suggested_goal_confidence": {"type": "null"}}
+          }
+        },
+        {
+          "if": {
+            "required": ["suggested_goal_confidence"],
+            "properties": {"suggested_goal_confidence": {"type": "null"}}
+          },
+          "then": {"properties": {"suggested_goal": {"type": "null"}}}
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

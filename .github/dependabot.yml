@@ -1,0 +1,27 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /ekip-calismalari/eren/backend
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /ekip-calismalari/eren/optimization
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /ekip-calismalari/ethem/computer-vision
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directory: /ekip-calismalari/eren/app/client
+    schedule:
+      interval: weekly

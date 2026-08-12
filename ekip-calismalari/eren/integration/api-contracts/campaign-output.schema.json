@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esnafos.local/contracts/campaign-output.schema.json",
+  "title": "EsnafOS Campaign Recommendation Output",
+  "description": "Hafta 2 çıktı sözleşmesi. Durum alanları tek bir tutarlı preview, recommended veya not_recommended birleşimi oluşturmalıdır.",
+  "type": "object",
+  "required": [
+    "mode",
+    "status",
+    "applicable",
+    "demo_mode",
+    "analysis_mode",
+    "analysis_run_id",
+    "analysis_sources",
+    "effective_settings",
+    "system_recommendation",
+    "alternative_recommendations",
+    "final_decision",
+    "decision_score",
+    "estimated_additional_revenue",
+    "warnings"
+  ],
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Yalnız backend tarafından kalıcı kampanya oluşturulduğunda eklenir."
+    },
+    "demo_mode": {
+      "type": "boolean",
+      "description": "Backend tarafından kontrollü demo girdisi kullanıldığında true olur."
+    },
+    "analysis_mode": {
+      "type": "string",
+      "enum": ["fast", "detailed"],
+      "description": "Kampanya girdisini üreten görüntü analizi çalışma modu."
+    },
+    "analysis_run_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Bu cevabın değişmez analiz audit kaydı."
+    },
+    "analysis_sources": {
+      "type": "object",
+      "required": ["image_analysis", "ml_prediction"],
+      "properties": {
+        "image_analysis": {"$ref": "#/$defs/analysisSource"},
+        "ml_prediction": {"$ref": "#/$defs/analysisSource"}
+      },
+      "additionalProperties": false,
+      "description": "Backend'in her analiz girdisini hangi güvenilir kaynaktan aldığını veya neden alamadığını gösterir."
+    },
+    "selected_decision_rank": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 3
+    },
+    "selected_recommendation": {"$ref": "#/$defs/selectedRecommendation"},
+    "main_recommendation_metrics": {"$ref": "#/$defs/recommendationMetrics"},
+    "mode": {"type": "string", "enum": ["ready", "preview"]},
+    "status": {
+      "type": "string",
+      "enum": ["recommended", "not_recommended", "preview"]
+    },
+    "applicable": {"type": "boolean"},
+    "effective_settings": {"$ref": "#/$defs/effectiveSettings"},
+    "system_recommendation": {
+      "oneOf": [
+        {"$ref": "#/$defs/systemDecision"},
+        {"type": "null"}
+      ]
+    },
+    "alternative_recommendations": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/campaignAlternative"}
+    },
+    "final_decision": {
+      "oneOf": [
+        {"$ref": "#/$defs/campaignDecision"},
+        {"type": "null"}
+      ]
+    },
+    "decision_score": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "estimated_additional_revenue": {
+      "oneOf": [
+        {"$ref": "#/$defs/revenueEstimate"},
+        {"type": "null"}
+      ]
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/nonBlankString"}
+    }
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "title": "Preview result",
+      "properties": {
+        "mode": {"const": "preview"},
+        "status": {"const": "preview"},
+        "applicable": {"const": false},
+        "system_recommendation": {"type": "null"},
+        "alternative_recommendations": {"maxItems": 0},
+        "final_decision": {"type": "null"},
+        "decision_score": {"type": "null"},
+        "estimated_additional_revenue": {"type": "null"}
+      }
+    },
+    {
+      "title": "Applicable recommendation",
+      "properties": {
+        "mode": {"const": "ready"},
+        "status": {"const": "recommended"},
+        "applicable": {"const": true},
+        "system_recommendation": {"$ref": "#/$defs/readySystemDecision"},
+        "final_decision": {
+          "allOf": [
+            {"$ref": "#/$defs/readyDecision"},
+            {"properties": {"can_apply": {"const": true}}}
+          ]
+        },
+        "decision_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "estimated_additional_revenue": {"$ref": "#/$defs/revenueEstimate"}
+      }
+    },
+    {
+      "title": "Blocked system recommendation",
+      "properties": {
+        "mode": {"const": "ready"},
+        "status": {"const": "not_recommended"},
+        "applicable": {"const": false},
+        "system_recommendation": {
+          "allOf": [
+            {"$ref": "#/$defs/readySystemDecision"},
+            {"properties": {"can_apply": {"const": false}}}
+          ]
+        },
+        "alternative_recommendations": {"maxItems": 0},
+        "final_decision": {"type": "null"},
+        "decision_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "estimated_additional_revenue": {"type": "null"}
+      }
+    }
+  ],
+  "$defs": {
+    "analysisSource": {
+      "type": "string",
+      "enum": [
+        "provider",
+        "demo",
+        "disabled",
+        "missing",
+        "missing_product_image",
+        "provider_failed",
+        "blocked_by_image_analysis",
+        "cached"
+      ]
+    },
+    "nonBlankString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "money": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9999999999.99,
+      "multipleOf": 0.01
+    },
+    "signedMoney": {
+      "type": "number",
+      "minimum": -9999999999.99,
+      "maximum": 9999999999.99,
+      "multipleOf": 0.01
+    },
+    "revenueEstimate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9999999999990000,
+      "description": "Geçerli en yüksek fiyat ve 1.000.000 adetlik ML tahmininden türeyebilen, finansal kayıt niteliğinde olmayan ciro tahmini."
+    },
+    "recommendationMetrics": {
+      "type": "object",
+      "required": ["decision_score", "estimated_additional_revenue"],
+      "properties": {
+        "decision_score": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+        "estimated_additional_revenue": {
+          "oneOf": [
+            {"$ref": "#/$defs/revenueEstimate"},
+            {"type": "null"}
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "goal": {
+      "type": "object",
+      "required": ["goal", "priority"],
+      "properties": {
+        "goal": {
+          "type": "string",
+          "enum": ["maximize_profit", "clear_stock", "increase_sales", "balanced"]
+        },
+        "priority": {"type": "integer", "minimum": 1, "maximum": 4}
+      },
+      "additionalProperties": false
+    },
+    "orderedUniqueGoals": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "allOf": [
+            {"$ref": "#/$defs/goal"},
+            {"properties": {"priority": {"const": 1}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/goal"},
+            {"properties": {"priority": {"const": 2}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/goal"},
+            {"properties": {"priority": {"const": 3}}}
+          ]
+        },
+        {
+          "allOf": [
+            {"$ref": "#/$defs/goal"},
+            {"properties": {"priority": {"const": 4}}}
+          ]
+        }
+      ],
+      "items": false,
+      "allOf": [
+        {
+          "contains": {"properties": {"goal": {"const": "maximize_profit"}}},
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {"properties": {"goal": {"const": "clear_stock"}}},
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {"properties": {"goal": {"const": "increase_sales"}}},
+          "minContains": 0,
+          "maxContains": 1
+        },
+        {
+          "contains": {"properties": {"goal": {"const": "balanced"}}},
+          "minContains": 0,
+          "maxContains": 1
+        }
+      ]
+    },
+    "effectiveSettings": {
+      "type": "object",
+      "required": [
+        "profit_target_percentage",
+        "max_automatic_discount_percentage",
+        "goals"
+      ],
+      "properties": {
+        "profit_target_percentage": {"type": "number", "minimum": -50, "maximum": 100},
+        "max_automatic_discount_percentage": {"type": "number", "minimum": 0, "maximum": 100},
+        "goals": {"$ref": "#/$defs/orderedUniqueGoals"}
+      },
+      "additionalProperties": false
+    },
+    "selectedRecommendation": {
+      "type": "object",
+      "required": ["selection", "alternative_rank"],
+      "properties": {
+        "selection": {
+          "type": "string",
+          "enum": ["main", "alternative", "user_override"]
+        },
+        "alternative_rank": {
+          "type": ["integer", "null"],
+          "minimum": 2,
+          "maximum": 3
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"selection": {"const": "alternative"}}},
+          "then": {"properties": {"alternative_rank": {"type": "integer"}}},
+          "else": {"properties": {"alternative_rank": {"type": "null"}}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "discount": {
+      "type": "object",
+      "required": ["discount_type", "value", "amount", "percentage"],
+      "properties": {
+        "discount_type": {"type": "string", "enum": ["percentage", "fixed_amount"]},
+        "value": {"type": "number", "minimum": 0},
+        "amount": {"$ref": "#/$defs/money"},
+        "percentage": {"type": "number", "minimum": 0, "maximum": 100}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"discount_type": {"const": "percentage"}},
+            "required": ["discount_type"]
+          },
+          "then": {"properties": {"value": {"type": "integer", "maximum": 100}}},
+          "else": {"properties": {"value": {"$ref": "#/$defs/money"}}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "campaignDecision": {
+      "type": "object",
+      "required": [
+        "source",
+        "can_apply",
+        "discount",
+        "discounted_price",
+        "unit_gross_profit",
+        "profit_percentage_on_cost",
+        "campaign_start",
+        "campaign_end",
+        "share_time",
+        "platform",
+        "reasons",
+        "warnings"
+      ],
+      "properties": {
+        "source": {"type": "string", "enum": ["system", "user_override"]},
+        "can_apply": {"type": "boolean"},
+        "discount": {"$ref": "#/$defs/discount"},
+        "discounted_price": {"$ref": "#/$defs/money"},
+        "unit_gross_profit": {"$ref": "#/$defs/signedMoney"},
+        "profit_percentage_on_cost": {"type": ["number", "null"]},
+        "campaign_start": {"type": ["string", "null"], "format": "date-time"},
+        "campaign_end": {"type": ["string", "null"], "format": "date-time"},
+        "share_time": {"type": ["string", "null"], "format": "date-time"},
+        "platform": {
+          "oneOf": [
+            {"$ref": "#/$defs/nonBlankString"},
+            {"type": "null"}
+          ]
+        },
+        "reasons": {"type": "array", "items": {"$ref": "#/$defs/nonBlankString"}},
+        "warnings": {"type": "array", "items": {"$ref": "#/$defs/nonBlankString"}}
+      },
+      "additionalProperties": false
+    },
+    "systemDecision": {
+      "allOf": [
+        {"$ref": "#/$defs/campaignDecision"},
+        {"properties": {"source": {"const": "system"}}}
+      ]
+    },
+    "readyDecision": {
+      "allOf": [
+        {"$ref": "#/$defs/campaignDecision"},
+        {
+          "properties": {
+            "campaign_start": {"type": "string", "format": "date-time"},
+            "campaign_end": {"type": "string", "format": "date-time"},
+            "share_time": {"type": "string", "format": "date-time"},
+            "platform": {"$ref": "#/$defs/nonBlankString"}
+          }
+        }
+      ]
+    },
+    "readySystemDecision": {
+      "allOf": [
+        {"$ref": "#/$defs/readyDecision"},
+        {"properties": {"source": {"const": "system"}}}
+      ]
+    },
+    "campaignAlternative": {
+      "type": "object",
+      "required": [
+        "rank",
+        "decision",
+        "decision_score",
+        "estimated_additional_revenue"
+      ],
+      "properties": {
+        "rank": {"type": "integer", "minimum": 2, "maximum": 3},
+        "decision": {
+          "allOf": [
+            {"$ref": "#/$defs/readySystemDecision"},
+            {"properties": {"can_apply": {"const": true}}}
+          ]
+        },
+        "decision_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "estimated_additional_revenue": {"$ref": "#/$defs/revenueEstimate"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,11 @@
+image_id,category,source,light,sharpness,background,visibility,framing,overall,reviewer,algorithm_version,cv_light_score,cv_sharpness_score,cv_background_score,cv_visibility_score,cv_framing_score,cv_quality_score,notes
+good_product_01,Genel,sentetik,good,sharp,clean,clear,good,good,auto-synthetic,heuristic-1.0.0,100.0,76.35,100.0,100.0,99.71,94.06,
+dark_01,Genel,sentetik,bad,blurred,clean,unclear,bad,bad,auto-synthetic,heuristic-1.0.0,19.59,1.38,100.0,0.0,0.0,25.24,
+overexposed_01,Genel,sentetik,bad,sharp,clean,unclear,medium,bad,auto-synthetic,heuristic-1.0.0,14.21,61.81,100.0,10.23,81.25,49.18,
+blurry_01,Genel,sentetik,good,blurred,clean,clear,good,medium,auto-synthetic,heuristic-1.0.0,100.0,59.8,100.0,100.0,100.0,89.95,
+complex_bg_01,Genel,sentetik,good,sharp,complex,clear,good,medium,auto-synthetic,heuristic-1.0.0,100.0,76.15,34.61,100.0,80.57,79.02,
+bad_framing_01,Genel,sentetik,medium,sharp,clean,partial,bad,bad,auto-synthetic,heuristic-1.0.0,37.87,59.01,4.01,46.85,17.14,36.11,
+medium_quality_01,Genel,sentetik,medium,sharp,medium,partial,good,medium,auto-synthetic,heuristic-1.0.0,100.0,58.74,100.0,100.0,99.85,89.67,
+tiny_product_01,Genel,sentetik,good,sharp,clean,unclear,medium,medium,auto-synthetic,heuristic-1.0.0,40.1,58.56,100.0,32.19,99.71,61.07,
+oversized_product_01,Genel,sentetik,good,sharp,clean,clear,bad,medium,auto-synthetic,heuristic-1.0.0,78.67,84.1,0.0,64.56,79.59,61.56,
+good_product_02,Genel,sentetik,good,sharp,clean,clear,good,good,auto-synthetic,heuristic-1.0.0,20.38,72.65,100.0,100.0,99.85,73.24,
