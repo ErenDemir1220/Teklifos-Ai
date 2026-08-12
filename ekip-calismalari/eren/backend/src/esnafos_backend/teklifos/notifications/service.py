@@ -1,15 +1,13 @@
-import uuid
 import logging
-from datetime import datetime, timezone, timedelta
-from typing import Any
 import threading
 import time
+import uuid
+from datetime import datetime, timedelta, timezone
 
-from sqlmodel import Session
-from sqlalchemy import select, update, text
-
-from esnafos_backend.teklifos.models import NotificationOutbox
 from esnafos_backend.database import engine
+from esnafos_backend.teklifos.models import NotificationOutbox
+from sqlalchemy import select, update
+from sqlmodel import Session
 
 logger = logging.getLogger(__name__)
 
@@ -75,7 +73,7 @@ def claim_and_process_notification(outbox_id: uuid.UUID) -> None:
         provider_message_id = mock_provider_send(channel, recipient, message, provider)
         new_status = "SENT"
         error_msg = None
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         logger.error(f"Provider failed for {outbox_id}: {e}")
         new_status = "FAILED"
         error_msg = str(e)
@@ -140,10 +138,10 @@ def run_recovery_sync(stop_event: threading.Event) -> None:
                 # Each is isolated. One failure won't stop the loop.
                 try:
                     claim_and_process_notification(outbox_id)
-                except Exception as e:
+                except Exception as e:  # noqa: BLE001
                     logger.error(f"Error in recovery loop for {outbox_id}: {e}")
                     
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             logger.error(f"Critical error in recovery outer loop: {e}")
             
         # Sleep periodically (e.g. 10 seconds), checking stop_event efficiently

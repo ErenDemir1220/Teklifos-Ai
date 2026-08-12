@@ -3,23 +3,29 @@
 from __future__ import annotations
 
 import re
+import uuid
 from datetime import datetime, timezone
 from uuid import UUID
 
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlmodel import Session, select
 
 from ..models import ActivityLog
 from ..workspace_transactions import workspace_write_lock
 from .domain import ServiceRequestStatus
 from .errors import TeklifosError
-from .repositories import get_service_request
-from .schemas import StatusHistoryRead, StatusTransitionResponse, ServiceRequestRead
-from sqlalchemy.dialects.sqlite import insert as sqlite_insert
-from .models import Appointment, Quotation, ServiceRequest, StatusHistory, WorkOrder, NotificationOutbox
+from .models import (
+    Appointment,
+    NotificationOutbox,
+    Quotation,
+    ServiceRequest,
+    StatusHistory,
+    WorkOrder,
+)
 from .notifications.policy import decide_notification_outcome
 from .notifications.templates import generate_status_message
-import uuid
-import json
+from .repositories import get_service_request
+from .schemas import ServiceRequestRead, StatusHistoryRead, StatusTransitionResponse
 
 ALLOWED_TRANSITIONS: dict[str, frozenset[str]] = {
     ServiceRequestStatus.NEW.value: frozenset(

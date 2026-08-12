@@ -6,20 +6,19 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Query, status
-from sqlmodel import select, col, and_
-from sqlalchemy import or_
+from sqlmodel import and_, col, select
 
 from ...dependencies import CurrentUserDep, SessionDep
 from ...models import Business, BusinessSubscription
-from ..models import Customer, ServiceRequest, AssignmentHistory
+from ..domain import ServiceRequestStatus
+from ..models import AssignmentHistory, Customer, ServiceRequest
 from ..schemas import (
+    BusinessReadPublic,
     CustomerRead,
     CustomerUpdate,
     ServiceRequestCreate,
     ServiceRequestRead,
-    BusinessReadPublic,
 )
-from ..domain import ServiceRequestStatus
 
 router = APIRouter(
     prefix="/api/v1/customer",

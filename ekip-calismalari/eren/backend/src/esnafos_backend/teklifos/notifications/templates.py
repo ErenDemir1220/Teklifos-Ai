@@ -1,5 +1,6 @@
 from esnafos_backend.teklifos.models import ServiceRequest
 
+
 def generate_status_message(request: ServiceRequest, new_status: str, public_url_base: str) -> str:
     device = f"{request.brand or ''} {request.model or ''} ({request.device_type})".strip()
     link = f"{public_url_base}/request/{request.public_token}"

@@ -8,8 +8,6 @@ from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 from uuid import uuid4
 
-from fastapi import HTTPException, Request
-
 from esnafos_backend import abuse_service, captcha_service, config, delivery, security
 from esnafos_backend.models import BusinessSubscription
 from esnafos_backend.schemas import (
@@ -18,6 +16,7 @@ from esnafos_backend.schemas import (
     ProductUpdate,
 )
 from esnafos_backend.subscription_service import subscription_is_current
+from fastapi import HTTPException, Request
 
 
 class _FakeResponse:

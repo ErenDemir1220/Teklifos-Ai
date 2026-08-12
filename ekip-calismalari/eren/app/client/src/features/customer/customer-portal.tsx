@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { api, ApiError } from '@/api/client';
-import type { ServiceRequest, ActiveBusiness } from '@/api/types';
+import type { ServiceRequest } from '@/api/types';
 import { useSession } from '@/auth/session-context';
 import { ServiceAccountHeader } from '@/features/service/service-workspace-shell';
-import { Card, FullPageLoader, Notice, PageShell, SectionTitle, SegmentedControl } from '@/ui/components';
+import { FullPageLoader, Notice, PageShell, SegmentedControl } from '@/ui/components';
 import { palette, spacing } from '@/ui/theme';
 
 import { CustomerRequestsView } from './customer-requests-view';
@@ -33,6 +33,7 @@ export function CustomerPortal() {
   }, [session.token]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void fetchRequests().finally(() => setLoading(false));
   }, [fetchRequests]);
 

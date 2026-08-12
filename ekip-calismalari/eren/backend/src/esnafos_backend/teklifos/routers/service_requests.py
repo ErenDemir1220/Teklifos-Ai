@@ -6,7 +6,6 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Header, Query, Response, status
-
 from pydantic import BaseModel
 
 from ...dependencies import SessionDep, WorkspaceDep, require_editor

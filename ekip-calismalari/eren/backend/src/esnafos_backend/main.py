@@ -34,14 +34,14 @@ from .routers.public_coupons import router as public_coupons_router
 from .routers.team import router as team_router
 from .routers.verification import router as verification_router
 from .seed import seed_plans
+from .teklifos.routers.business_pool import router as business_pool_router
 from .teklifos.routers.catalog import router as catalog_router
+from .teklifos.routers.customer_portal import router as customer_portal_router
 from .teklifos.routers.customers import router as customers_router
 from .teklifos.routers.dashboard import router as dashboard_router
 from .teklifos.routers.quotations import quotation_router, request_router
 from .teklifos.routers.request_images import router as request_images_router
 from .teklifos.routers.service_requests import router as service_requests_router
-from .teklifos.routers.customer_portal import router as customer_portal_router
-from .teklifos.routers.business_pool import router as business_pool_router
 from .teklifos.routers.workflow import (
     appointment_router,
     request_workflow_router,

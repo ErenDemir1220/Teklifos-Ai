@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { api, ApiError } from '@/api/client';
@@ -95,6 +95,7 @@ export function ServiceWorkOrdersView({
       void openOrder(targetOrder);
       onInitialSelectionConsumed?.();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialSelectedRequestId, orders, loading, onInitialSelectionConsumed]);
 
   async function openOrder(order: WorkOrder) {

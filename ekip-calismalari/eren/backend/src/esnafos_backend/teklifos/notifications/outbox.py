@@ -1,12 +1,10 @@
-import json
 import logging
 from uuid import UUID
 
-from sqlmodel import Session
-from sqlalchemy.dialects.sqlite import insert as sqlite_insert
-
-from esnafos_backend.teklifos.models import Customer, NotificationOutbox, ServiceRequest
+from esnafos_backend.teklifos.models import Customer, NotificationOutbox
 from esnafos_backend.teklifos.notifications.policy import decide_notification_outcome
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+from sqlmodel import Session
 
 logger = logging.getLogger(__name__)
 

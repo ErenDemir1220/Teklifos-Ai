@@ -37,6 +37,7 @@ export function CustomerProfileView() {
       const updated = await api.updateCustomerProfile(session.token, payload);
       
       if (session.account) {
+        // eslint-disable-next-line react-hooks/immutability
         session.account.customerProfile = updated;
       }
       setSuccess(true);

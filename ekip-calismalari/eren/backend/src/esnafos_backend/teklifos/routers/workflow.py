@@ -19,7 +19,6 @@ from ..schemas import (
     AppointmentRead,
     AppointmentSuggestionRead,
     AppointmentSuggestionRequest,
-    ServiceRequestRead,
     ServiceRequestStatusUpdate,
     StatusHistoryRead,
     StatusTransitionResponse,
@@ -53,6 +52,7 @@ work_order_router = APIRouter(
 
 
 from fastapi import BackgroundTasks
+
 
 @request_workflow_router.patch("/status", response_model=StatusTransitionResponse)
 def update_request_status_endpoint(

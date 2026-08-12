@@ -2,17 +2,16 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query, status, Header
-from sqlmodel import select, col, and_, text
-from datetime import datetime, timezone
-import json
+from fastapi import APIRouter, Header, HTTPException, Query
+from sqlmodel import and_, col, select, text
 
 from ...dependencies import SessionDep, WorkspaceDep, require_editor
-from ..models import Customer, ServiceRequest, AssignmentHistory
-from ..schemas import ServiceRequestRead, PoolRequestRead
+from ..models import AssignmentHistory, Customer, ServiceRequest
+from ..schemas import PoolRequestRead, ServiceRequestRead
 
 router = APIRouter(
     prefix="/api/v1/pool",

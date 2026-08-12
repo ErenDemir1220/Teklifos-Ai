@@ -34,14 +34,6 @@ os.environ["ESNAFOS_PRODUCT_IMAGE_STORAGE_ROOT"] = str(
 
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
-from fastapi import HTTPException, Request
-from fastapi.testclient import TestClient
-from jsonschema import Draft202012Validator, FormatChecker
-from PIL import Image
-from sqlalchemy import func, text
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-from sqlmodel import Session, SQLModel, select
-
 from esnafos_backend import (
     abuse_service,
     analysis_lifecycle,
@@ -116,6 +108,13 @@ from esnafos_backend.teklifos.models import (
     TeklifosIdempotencyRecord,
 )
 from esnafos_backend.teklifos.routers import request_images as request_image_router
+from fastapi import HTTPException, Request
+from fastapi.testclient import TestClient
+from jsonschema import Draft202012Validator, FormatChecker
+from PIL import Image
+from sqlalchemy import func, text
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlmodel import Session, SQLModel, select
 
 
 class AuthAndProductApiTests(unittest.TestCase):

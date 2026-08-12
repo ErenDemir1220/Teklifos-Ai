@@ -1,15 +1,11 @@
-import pytest
-from fastapi.testclient import TestClient
-from sqlmodel import Session, select
-import asyncio
 from concurrent.futures import ThreadPoolExecutor
 
-from fastapi.testclient import TestClient
-from esnafos_backend.models import UserAccount, Business
-
-from esnafos_backend.main import app
+import pytest
 from esnafos_backend.database import get_session
-from sqlmodel import create_engine, SQLModel
+from esnafos_backend.main import app
+from fastapi.testclient import TestClient
+from sqlmodel import Session, SQLModel, create_engine, select
+
 
 @pytest.fixture(autouse=True)
 def setup_test_db(tmp_path):
@@ -45,9 +41,10 @@ def client(setup_test_db, monkeypatch):
 def db_session(setup_test_db):
     with Session(setup_test_db) as session:
         yield session
-from esnafos_backend.teklifos.models import Customer, ServiceRequest, AssignmentHistory, NotificationOutbox
-
 import uuid
+
+from esnafos_backend.teklifos.models import AssignmentHistory, NotificationOutbox
+
 
 @pytest.fixture
 def business_app(client, db_session):

@@ -1,6 +1,8 @@
 import re
 from typing import Literal
-from esnafos_backend.teklifos.models import Customer, ServiceRequest
+
+from esnafos_backend.teklifos.models import Customer
+
 
 def normalize_phone(phone: str) -> str | None:
     # Ensure + and digits only, E.164

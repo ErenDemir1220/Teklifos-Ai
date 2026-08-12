@@ -33,7 +33,7 @@ export default function TokenResolutionScreen() {
       Promise.resolve().then(async () => {
         try {
           await SecureStore.setItemAsync('pending_deep_link', JSON.stringify(pendingData));
-        } catch (e) {
+        } catch {
           // Ignore
         } finally {
           router.replace('/');

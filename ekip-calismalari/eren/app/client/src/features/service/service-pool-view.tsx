@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { api, ApiError } from '@/api/client';
 import type { ServiceRequest } from '@/api/types';
 import { useSession } from '@/auth/session-context';
-import { Button, Card, EmptyState, KeyValueRow, Notice, SegmentedControl } from '@/ui/components';
+import { Button, Card, EmptyState, KeyValueRow, Notice } from '@/ui/components';
 import { palette, spacing } from '@/ui/theme';
 
 export function ServicePoolView() {
@@ -29,6 +29,7 @@ export function ServicePoolView() {
   }, [session.token, session.workspaceId]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void fetchPool();
   }, [fetchPool]);
 

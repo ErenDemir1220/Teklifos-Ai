@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { StyleSheet, View, Text, Platform } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { router } from 'expo-router';
 
-import { Button, Notice, SectionTitle } from '@/ui/components';
+import { Button, SectionTitle } from '@/ui/components';
 import { palette, spacing, radius } from '@/ui/theme';
 
 export default function ScanScreen() {
@@ -39,7 +39,7 @@ export default function ScanScreen() {
         }
       }
       alert('Geçersiz QR Kod.');
-    } catch (e) {
+    } catch {
       alert('Geçersiz QR Kod formatı.');
     }
     setTimeout(() => setScanned(false), 2000);

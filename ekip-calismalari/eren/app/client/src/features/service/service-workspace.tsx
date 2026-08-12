@@ -96,7 +96,7 @@ function ServiceWorkspaceContent() {
             setInitialRequestId(request.id);
             router.setParams({ public_token: undefined });
           }
-        } catch (error) {
+        } catch {
           if (!cancelled) {
             setLoadError('QR Kod çözümlenemedi veya bu kayda erişim izniniz yok.');
             router.setParams({ public_token: undefined });
