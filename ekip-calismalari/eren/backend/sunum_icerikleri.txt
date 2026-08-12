@@ -1,0 +1,199 @@
+\n--- Extracting 1. Hafta - EsnafOS AI - Staj Ilerlemesi.pptx ---\nSlide 1:\n
+EsnafOS AI — 1. Hafta İlerlemesi\n13–15 / temmuz / 2026\nSlide 2:\nBu hafta nasıl ilerledim?\nBelgeleri ve proje yapısına göre klasör yapısı çıkarttım
+Ekip sorumluluklarını ayırdım
+Kampanya kararlarını netleştirdim
+Ortak veri sözleşmelerini kurdum
+Backend temelini geliştirdim
+Hataları test ederek düzelttim
+Mevcut durumu ve sıradaki işi çıkardım
+
+\nSlide 3:\nHaftaya Üç Temel Hedefle Başladım\n\n\n01
+PROJE DÜZENİ
+Ekip dosyalarını ayırmak ve kendi sorumluluk alanımı netleştirmek.\n\n02
+ORTAK VERİ DİLİ
+Kampanya girdi–çıktı sözleşmesini ve temel modelleri kurmak.\n\n03
+TEST EDİLEBİLİR TEMEL
+Backend, doğrulama ve kalite akışını güvenli biçimde başlatmak.\nSlide 4:\n\nBu Hafta Gereksinimden Çalışan Temele İlerledim\nÖnce sistemin nasıl davranacağını netleştirdim; ardından bu kararları kod, migrasyon ve testlerle somutlaştırdım.\n\nANALİZ VE TASARIM
+01. Proje belgelerini ve gereksinimleri inceledim.
+02. Kişi bazlı klasör ve modül yapısını kurdum.
+03. Web ve mobilin ortak backend kullanmasını kararlaştırdım.
+04. Kâr, indirim, override ve ön izleme kurallarını yazdım.\n\nUYGULAMA VE DOĞRULAMA
+05. İki JSON şeması ve Lego örnek girdisi hazırladım.
+06. Veri modelleri ve finansal kısıtları geliştirdim.
+07. Kimlik, işletme, ekip ve ürün temelini kurdum.
+08. Migrasyon, CI ve 67 testi başarıyla çalıştırdım.\nSlide 5:\nBu Hafta Beş Gerçek Sorunla Karşılaştım\n\n\nKarşılaştığım Durumlar
+Ekip dosyaları karışabilirdi. Kâr, indirim ve kullanıcı override davranışı net değildi. Ücretsiz hakların kötüye kullanımı ile ekip yetkileri çözülmeliydi. Kod incelemesinde veri izolasyonu ve eşzamanlılık riskleri gördüm.
+Bu sorunlar çözülmediği taktirde  →\n\nOlası Etkiler
+01. Belgeler yanlış veya eksik anlaşılabilirdi.
+02. Görev sahipliği ve entegrasyon karışabilirdi.
+03. Tutarsız ya da zarar ettiren kampanya çıkabilirdi.
+04. Yetkisiz erişim ve ücretsiz hak istismarı oluşabilirdi.
+05. İşletme verisi veya kota yanlış hesaba yazılabilirdi.\nSlide 6:\nSorunları Karar ve Testlerle Çözdüm\n\n\nÇözümleri yalnızca dokümana yazmadım; veri modeli, API kontrolü ve otomatik testlerle uygulanabilir hâle getirdim.\n\nDOKÜMAN VE DÜZEN
+
+
+01. Görev Ayrımı
+Eren, Beyza ve Ethem için ayrı çalışma alanları kurdum.\n\nKARAR KURALLARI
+02. Kâr ve İndirim
+Maliyet bazlı −50/+100; yüzde veya sabit TL; otomatik sınır %30.
+03. Kullanıcı Kontrolü
+Override uyarıyla mümkün; eksik yapay zekâ çıktısı yalnızca ön izleme.\n\nGÜVENLİ ALTYAPI
+04. Hesap ve Ekip
+E-posta/telefon doğrulaması; admin, düzenleyici ve görüntüleyici rolleri.
+05. Veri Güvenliği
+İşletme izolasyonu, kota ve eşzamanlı işlem hatalarını test ederek düzelttim.\nSlide 7:\nHaftayı Üç Somut Çıktı Grubuyla Kapattım\n\n\n01
+DOKÜMAN & SÖZLEŞME
+Gereksinim kararları, iki JSON şeması ve Lego örnek girdisi.\n\n02
+OPTİMİZASYON
+Veri modelleri, doğrulama, finansal kısıtlar ve 21/21 test.\n\n03
+BACKEND & KALİTE
+Kimlik, işletme, ekip ve ürün temeli; Alembic, CI ve 46/46 test.\nSlide 8:\nKlasör Yapısı Görevlerin Karışmasını Önledi\nSlide 9:\nMevcut Durum: Temel Hazır, Ürün Henüz Değil\n\nİlk haftanın sonunda gerçekten çalışan temel ile henüz geliştirilmemiş ürün özelliklerini açıkça ayırdım.
+Bu ayrım, sunumda tamamlanmayan bir özelliği hazırmış gibi göstermemi önlüyor.\n\nTamamlanan Temel
+01. Proje DüzeniKişi bazlı klasörler ve ortak mimari kararları hazır.
+02. Karar AltyapısıVeri sözleşmeleri, modeller ve finansal kısıtlar test edildi.
+03. Backend TemeliKimlik, işletme, ekip, ürün, migrasyon, CI ve 67/67 test hazır.\n\nKısmen Hazır veya Sırada
+04. Canlı ServislerSMTP, SMS ve CAPTCHA adaptörleri gerçek anahtarlarla doğrulanacak.
+05. Ürün ArayüzüWeb ve mobil mimarisi var; kullanılabilir ekranlar henüz yok.
+06. Kampanya ve Yapay ZekâMotor, API, gerçek ML/CV, QR ve performans akışı sonraki haftalarda.\nSlide 10:\nİlk Haftayı Tamamladım; Şimdi Kampanya Motoruna Geçiyorum\n\n4 haftalık stajın 1/4'ündeyim. Önümüzdeki hafta hedefim, Lego girdisinden açıklanabilir kampanya ön izlemesi üretmek.
+Sonraki üç hafta, bu testli temelin üzerinde çalışan demoya ilerleyecek.\n\nTamamlanan 1. Hafta
+01. Analiz ve DüzenBelgeler, sorumluluklar ve klasör yapısı netleşti.
+02. Sözleşme ve KurallarGirdi–çıktı formatı ile finansal davranışlar tanımlandı.
+03. Güvenli Teknik TemelBackend, migrasyon, CI ve 67 test doğrulandı.\n\n2–4. Haftaların Yönü
+02. Hafta — Kampanya KararıKural motoru, kampanya API'si ve ilk web/mobil ekranları.
+03. Hafta — Uçtan Uca AkışWeb/mobil temel akışı, QR/metin ve ML/CV ön izlemesi.
+04. Hafta — Final DemoEntegrasyon testleri, hata düzeltme, dokümantasyon ve sunum.\n\n--- Extracting 2. Hafta - EsnafOS AI - Staj Ilerlemesi.pptx ---\nSlide 1:\n
+EsnafOS AI — 2. Hafta İlerlemesi\n21–24 / temmuz / 2026\nSlide 2:\nBu hafta nasıl ilerledim?\nGerçek ML/CV servis akışını kurdum
+Görsel analiz yaşam döngüsünü geliştirdim
+Güvenli yükleme ve sürümlemeyi tamamladım
+Web ve mobil ekranları backend'e bağladım
+Kod ve güvenlik incelemesi yaptım
+16 bulguyu regresyon testleriyle kapattım
+Mevcut durumu ve sıradaki işi çıkardım
+
+\nSlide 3:\nHaftaya Üç Temel Hedefle Başladım\n\n\n01
+CANLI ANALİZ AKIŞI
+ML/CV servislerini güvenli sözleşmelerle backend'e bağlamak.\n\n02
+GÖRSEL YAŞAM DÖNGÜSÜ
+Yükleme, sürümleme, geçmiş ve izin kayıtlarını kalıcı kurmak.\n\n03
+DAYANIKLI ÜRÜN
+Kota, idempotency, hata yönetimi ve web/mobil akışını doğrulamak.\nSlide 4:\n\n21–24 Temmuz: Analiz Akışı Ürünleşti\nÖnce canlı servis ve görsel temelini kurdum; ardından güvenlik incelemesiyle riskleri kapatıp bütün akışı test ettim.\n\n21–22 TEMMUZ — ANALİZ TEMELİ
+01. ML/CV adaptörlerini ve ortak sözleşmeleri geliştirdim.
+02. Hızlı/detaylı analiz ve hak kayıtlarını kalıcılaştırdım.
+03. Güvenli yükleme, EXIF temizleme ve sürümleme ekledim.
+04. Web/mobil ön izleme ve geçmiş ekranlarını bağladım.\n\n23–24 TEMMUZ — GÜVENLİK VE KALİTE
+05. İzin, depolama ve provider güvenlik sınırlarını kapattım.
+06. Migrasyon, cache, audit ve kota sırasını düzelttim.
+07. Idempotency, timeout ve kısmi hata davranışlarını tamamladım.
+08. 145 testi ve üç platform exportunu çalıştırdım.\nSlide 5:\nBu Hafta Beş Risk Grubuyla Karşılaştım\n\n\nKarşılaştığım Durumlar
+Eski izin politikası geçerli kalabiliyordu. Görsel depolama ve provider erişimi sınırsızdı. Migrasyon ile cache eski veriyi yanlış taşıyabiliyordu. Ağ tekrarları ikinci analiz üretebiliyor; tek bölüm hatası tüm ekranı kapatabiliyordu.
+Bu sorunlar çözülmediği takdirde  →\n\nOlası Etkiler
+01. Hukuki izin kaydı güncelliğini kaybedebilirdi.
+02. Disk ve veritabanı kontrolsüz büyüyebilirdi.
+03. Provider ağı dış URL üzerinden risk alabilirdi.
+04. Analiz, kota ve audit kayıtları tutarsızlaşabilirdi.
+05. Ağ tekrarları mükerrer işlem üretebilirdi.\nSlide 6:\nSorunları Güvenlik ve Kalıcı Kayıtlarla Çözdüm\n\n\nHer düzeltmeyi veri modeli, API sınırı ve regresyon testiyle birlikte uyguladım.\n\nİZİN VE DEPOLAMA
+
+
+01. Güvenli Sınırlar
+Güncel politika onayı; toplam byte, sürüm ve saatlik yükleme kotası.\n\nPROVIDER VE VERİ
+02. Güvenli Çağrı
+Yalnız imzalı backend URL'si; redirect reddi ve kota rezervasyonu.
+03. Tutarlı Kayıt
+Backfill, detailed cache, snapshot ve stale audit kayıtları.\n\nDAYANIKLI İSTEMCİ
+04. Ağ Tekrarları
+Kalıcı idempotency ve ayrı analiz/yükleme timeout'ları.
+05. Kısmi Hata
+Ürün, izin ve geçmiş bölümleri bağımsız yükleniyor.\nSlide 7:\nHaftayı Üç Somut Çıktı Grubuyla Kapattım\n\n\n01
+ANALİZ YAŞAM DÖNGÜSÜ
+Sürüm, hızlı/detaylı mod, geçmiş, hak kaydı ve açık model izni.\n\n02
+GÜVENLİ PLATFORM
+Görsel kota, imzalı URL, audit, snapshot ve cleanup kuyruğu.\n\n03
+ORTAK WEB & MOBİL
+Galeri/kamera, ön izleme, sonuç geçmişi ve kısmi hata yönetimi.\nSlide 8:\nDoğrulama Sonuçları Tüm Platformlarda Geçti\n\n\n01
+BACKEND
+115/115 test; Bandit ve pip check başarılı.\n\n02
+OPTİMİZASYON
+30/30 test; Python toplamı 145/145.\n\n03
+WEB & MOBİL
+Lint, TypeScript ve web/Android/iOS exportları başarılı.\nSlide 9:\nMevcut Durum: Analiz Omurgası Çalışıyor\n\nİkinci haftanın sonunda güvenli analiz yaşam döngüsü web ve mobil akışa bağlandı.
+Gerçek ML/CV servisleri hazır olduğunda aynı sözleşmeyle devreye alınabilecek.\n\nTamamlanan 2. Hafta
+01. Analiz AltyapısıHızlı/detaylı mod, geçmiş, hak ve izin kayıtları hazır.
+02. Görsel GüvenliğiYükleme, sürüm, kota ve imzalı provider erişimi hazır.
+03. DayanıklılıkIdempotency, audit, cleanup ve kısmi hata yönetimi hazır.\n\nKısmen Hazır veya Sırada
+04. Gerçek ML/CVBeyza ve Ethem'in servis adresleriyle uçtan uca test yapılacak.
+05. Fiziksel CihazKamera, galeri ve yavaş ağ davranışı gerçek cihazda denenecek.
+06. Production OrtamıPostgreSQL CI ve harici nesne depolama ayrıca doğrulanacak.\nSlide 10:\nİkinci Haftayı Tamamladım; Sırada Canlı Entegrasyon\n\n4 haftalık stajın yarısındayım. Analiz ve görsel omurga hazır.
+Sıradaki hedef, gerçek ML/CV servisleriyle uçtan uca Lego senaryosu.\n\nTamamlanan 2. Hafta
+01. Canlıya Hazır SözleşmeML/CV adaptörleri ve güvenli provider sınırı tamamlandı.
+02. Görsel ve AnalizYükleme, sürüm, geçmiş, izin ve hak kaydı bağlandı.
+03. Kalite Kapısı16 bulgu kapatıldı; 145 Python testi geçti.\n\n3–4. Haftaların Yönü
+03. Hafta — Canlı ServislerGerçek ML/CV servisleri ve fiziksel cihaz testleri.
+03. Hafta — Uçtan Uca AkışKampanya, QR/link ve performans akışının birleştirilmesi.
+04. Hafta — Final DemoHata düzeltme, dokümantasyon, final demo ve sunum.\n\n--- Extracting 3. Hafta - EsnafOS AI - Staj Ilerlemesi.pptx ---\nSlide 1:\n
+EsnafOS AI — 3. Hafta İlerlemesi\n23–29 / Temmuz / 2026\nSlide 2:\nBu hafta nasıl ilerledim?\nMonolitik frontend istemcisini 7 modüler API dosyasına böldüm
+3000 satırlık kampanya alanını 12 bağımsız React bileşenine ayırdım
+Analiz sağlayıcı, payload ve sözleşmelerini backend'de modülerleştirdim
+İstemci tarafı SHA-256 idempotency ve ayrı timeout bütçelerini ekledim
+Ethem'in CV servisini, kalibrasyon veri setlerini ve testlerini entegre ettim
+Expo SDK 57 ve CI pipeline bağımlılıklarını Python 3.13 ile güncelledim
+164 Python testinin (116 Backend + 30 Engine + 18 CV) %100 geçmesini sağladım
+
+\nSlide 3:\nHaftaya Üç Temel Hedefle Başladım\n\n\n01
+MODÜLER MİMARİ
+Monolitik arayüz ve API istemcisini sürdürülebilir alt bileşenlere bölmek.\n\n02
+CANLI SERVİS ENTEGRASYONU
+Ethem'in CV servisini, kalibrasyon veri setlerini ve testlerini sisteme bağlamak.\n\n03
+DAYANIKLILIK VE CI
+Idempotency, Expo bağımlılık uyumu ve CI test kapsayıcılığını %100'e çıkarmak.\nSlide 4:\n\n23–29 Temmuz: Modülerleşmeden Canlı Servislere\nÖnce monolitik yapıyı modüler bileşenlere böldüm; ardından Ethem'in CV mikroservisini entegre edip CI ve tüm testleri doğruladım.\n\n25–27 TEMMUZ — MİMARİ VE MODÜLERLEŞTİRME
+01. İstemci API'sini auth, campaigns, products, team vb. 7 modüle böldüm.
+02. Kampanya alanını 12 ayrı React bileşenine ve ui/primitives katmanına taşıdım.
+03. Backend analiz sözleşmelerini ve HTTP taşıyıcılarını modülerleştirdim.
+04. SHA-256 canonicalization ile istemci idempotency güvencesini sağladım.\n\n28–29 TEMMUZ — İŞLEME VE ENTEGRASYON
+05. Ethem'in CV mikroservisini (esnafos_cv) ve kalibrasyon görsellerini entegre ettim.
+06. Ethem'in skorlama senaryoları ve entegrasyon testlerini (18 test) doğruladım.
+07. Expo SDK 57 bağımlılık uyumunu ve CI hattını (Python 3.13) güncelledim.
+08. 164 Python testini ve Expo TypeScript/Web derlemesini doğruladım.\nSlide 5:\nBu Hafta Beş Risk Grubuyla Karşılaştım\n\n\nKarşılaştığım Durumlar
+Monolitik campaign-workspace.tsx yönetilemez hâle geliyordu. API hataları ve ağ retries mükerrer istek üretebiliyordu. CI üzerinde Expo paket yama sürümleri uyumsuzluk veriyordu. Harici CV bağımlılığı testlerde izole edilemiyordu. Yetersiz timeout bütçesi donmaya yol açabiliyordu.
+Bu sorunlar çözülmediği takdirde  →\n\nOlası Etkiler
+01. Kod bakımı zorlaşıyor ve yeni özellik ekleme riski artıyordu.
+02. Ağ tekrarları istemcide mükerrer hak harcamasına yol açabilirdi.
+03. CI build süreçleri paket uyuşmazlığı nedeniyle kilitlenebilirdi.
+04. CV servisi test ortamında bağımsız doğrulanamayabilirdi.
+05. Timeout yönetimi yetersizliğinde arayüz donabilirdi.\nSlide 6:\nSorunları Modüler Mimari ve Entegrasyonlarla Çözdüm\n\n\nHer refactor ve entegrasyonu veri modeli, bileşen yapısı ve otomasyon testiyle birlikte uyguladım.\n\nİSTEMCİ VE UI
+
+
+01. Modüler Yapı
+client.ts 18 satıra indirildi; 12 alt bileşen ve ui/primitives tasarımı kuruldu.\n\nGÜVENLİK VE NETWORK
+02. Ağ Tekrarları
+Kalıcı SHA-256 idempotency özeti ile mükerrer istek önlendi.
+03. Ayrı Timeout
+Normal API (15s), Analiz (45s) ve Upload (120s) bütçeleri ayrıldı.\n\nCANLI SERVİS VE CI
+04. CV Entegrasyonu
+Ethem'in esnafos_cv servisi, veri setleri ve 18 testi reponun parçası yapıldı.
+05. %100 CI Hattı
+GitHub Actions CI Python 3.13 ve Expo SDK 57 ile güncellendi.\nSlide 7:\nHaftayı Üç Somut Çıktı Grubuyla Kapattım\n\n\n01
+MODÜLER BİLEŞENLER
+12 alt React bileşeni, 7 API alt istemcisi ve ui/primitives tasarım sistemi.\n\n02
+CV MİKROSERVİSİ
+Ethem'in CV servisi, kalibrasyon görselleri, skorlama senaryoları ve entegrasyon testleri.\n\n03
+%100 CI VE TEST
+CI pipeline üzerinde geçen 164 Python testi ve Expo SDK 57 tam paket uyumu.\nSlide 8:\nDoğrulama Sonuçları Tüm Platformlarda Geçti\n\n\n01
+BACKEND & OPTİMİZASYON
+116 Backend + 30 Optimizasyon testi (146/146 OK).\n\n02
+GÖRÜNTÜ İŞLEME (CV)
+Ethem'in CV mikroservisinde 18/18 ünite ve entegrasyon testi OK.\n\n03
+TOPLAM VE PLATFORM
+164/164 Python testi %100 başarılı; Expo Lint, TypeScript ve Web Export temiz.\nSlide 9:\nMevcut Durum: Modüler Mimari ve Entegre Servisler Hazır\n\nTemiz, modüler frontend/backend mimarisi; entegre CV mikroservisi ve full-stack demo ortamı hazır.
+Gerçek ML servisi (Beyza) bağlandığında tam uçtan uca akış tamamlanmış olacak.\n\nSunumda Çalışan Akış
+01. Modüler Yapı_x000B_Ayrı bileşenler (shell, recommendation, publication, settings vb.) ve temiz API.
+02. Entegre CV Servisi_x000B_Görüntü işleme skorları, kalibrasyon örnekleri ve 18 otomasyon testi.
+03. Tam Test Kapsamı_x000B_164 Python testi, sağlam Idempotency ve ayrı timeout bütçeleri.\n\nKısmen Hazır veya Sırada
+04. Beyza ML Entegrasyonu_x000B_Beyza'nın ML tahmin modelinin canlı endpoint'e bağlanması.
+05. Fiziksel Cihaz_x000B_Kamera, galeri ve QR kod taramanın fiziksel telefonda denenmesi.
+06. Final Demo & Doküman_x000B_4. hafta sunumu, final staj raporu ve Lego demo provası.\nSlide 10:\nÜçüncü Haftayı Tamamladım; Sırada Final Demo ve Production\n\nStajın 3. haftasında modüler mimari kuruldu, CV mikroservisi entegre edildi ve 164 test doğrulandı.
+Sıradaki hedef, Beyza'nın ML servisini bağlayıp Lego demosu ile stajı tamamlamak.\n\nTamamlanan 3. Hafta
+01. Modüler İstemci & Backend_x000B_Monolit yapılar temiz bileşenlere ve 7 API modülüne ayrıldı.
+02. Entegre CV Mikroservisi_x000B_Ethem'in CV servisi, testleri ve kalibrasyon veri seti eklendi.
+03. Kalite & CI_x000B_Expo SDK 57 uyumu, CI güncellemesi ve 164 Python testi tam puan.\n\nBundan Sonra
+04. Hafta — Beyza ML Entegrasyonu_x000B_ML modelinin canlı endpoint bağlantısının tamamlanması.
+04. Hafta — Lego Demo Provası_x000B_Gerçek ürün, CV/ML skorları, kampanya önerisi ve QR akışının demosu.
+04. Hafta — Final Dokümantasyon_x000B_Staj final raporu, production kontrolleri ve bitiş sunumu.\n

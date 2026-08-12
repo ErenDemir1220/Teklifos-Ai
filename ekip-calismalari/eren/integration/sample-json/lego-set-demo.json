@@ -1,0 +1,57 @@
+{
+  "product": {
+    "name": "Lego Seti",
+    "category": "Oyuncak / Yapı Seti",
+    "price": 199,
+    "cost": 90,
+    "stock": 48
+  },
+  "business_settings": {
+    "default_profit_target_percentage": 0,
+    "max_automatic_discount_percentage": 30
+  },
+  "campaign_request": {
+    "product_profit_target_percentage": null,
+    "product_max_automatic_discount_percentage": null,
+    "goals": [
+      {
+        "goal": "clear_stock",
+        "priority": 1
+      },
+      {
+        "goal": "maximize_profit",
+        "priority": 2
+      },
+      {
+        "goal": "increase_sales",
+        "priority": 3
+      }
+    ]
+  },
+  "image_analysis": {
+    "photo_quality_score": 78,
+    "light_score": 75,
+    "sharpness_score": 80,
+    "background_score": 85,
+    "product_visibility_score": 90
+  },
+  "ml_prediction": {
+    "sales_potential": "Orta-Yüksek",
+    "stock_risk": "Yüksek",
+    "campaign_success_probability": 0.72,
+    "baseline_expected_sales": 5,
+    "campaign_expected_sales": 12,
+    "suggested_goal": "clear_stock",
+    "suggested_goal_confidence": 0.81,
+    "campaign_candidates": [
+      {
+        "campaign_start": "2026-07-15T12:00:00+03:00",
+        "campaign_end": "2026-07-17T18:00:00+03:00",
+        "share_time": "2026-07-15T10:00:00+03:00",
+        "platform": "instagram",
+        "predicted_success_probability": 0.72,
+        "expected_sales": 12
+      }
+    ]
+  }
+}

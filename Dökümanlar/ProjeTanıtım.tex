@@ -1,0 +1,326 @@
+\documentclass[10pt,a4paper]{article}
+
+% -------------------------------------------------
+% Temel paketler
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish]{babel}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{newtxtext,newtxmath}
+
+\geometry{
+top=1.7cm,
+bottom=1.7cm,
+left=1.8cm,
+right=1.8cm
+}
+
+\setstretch{1.04}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% -------------------------------------------------
+% Renkler
+% -------------------------------------------------
+\definecolor{softgray}{HTML}{F5F5F5}
+\definecolor{boxgray}{HTML}{EFEFEF}
+
+\hypersetup{
+colorlinks=true,
+linkcolor=black,
+urlcolor=black
+}
+
+\titleformat{\section}
+{\large\bfseries}
+{}{0em}{}
+
+\titleformat{\subsection}
+{\normalsize\bfseries}
+{}{0em}{}
+
+\captionsetup{
+font=small,
+labelfont=bf,
+justification=centering,
+width=0.92\textwidth
+}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.4em, itemsep=1pt, topsep=2pt}
+
+% -------------------------------------------------
+% Özel kutular
+% -------------------------------------------------
+\newcommand{\infobox}[1]{
+\begin{center}
+\fbox{
+\begin{minipage}{0.92\textwidth}
+\vspace{0.12cm}
+#1
+\vspace{0.12cm}
+\end{minipage}
+}
+\end{center}
+}
+
+% Kaynak görsel repoda bulunmasa da dokümanın derlenebilmesini sağlar.
+\newcommand{\safeimage}[2][\textwidth]{%
+\IfFileExists{#2}{%
+\includegraphics[width=#1]{#2}%
+}{%
+\fbox{\parbox[c][5cm][c]{0.92\textwidth}{\centering
+Görsel dosyası bulunamadı: \texttt{\detokenize{#2}}\\
+Bu alan, kaynak görsel eklendiğinde otomatik olarak güncellenecektir.}}%
+}%
+}
+
+% -------------------------------------------------
+% Doküman
+% -------------------------------------------------
+\begin{document}
+
+\begin{center}
+{\Huge \textbf{EsnafOS AI}}
+\end{center}
+
+\vspace{0.2cm}
+
+% -------------------------------------------------
+\section{1. Proje Özeti}
+
+EsnafOS AI, küçük işletmelerin ve sosyal medya üzerinden satış yapan satıcıların ürünlerini daha verimli satabilmesi için geliştirilecek yapay zekâ destekli web ve mobil uygulama fikridir. Projenin temel amacı; ürün fotoğrafı, stok bilgisi, fiyat, kampanya geçmişi ve sosyal medya içeriklerini birlikte analiz ederek işletmelere satış artırıcı kararlar sunmaktır.
+
+Günümüzde küçük işletmelerin önemli bir kısmı satışlarını yalnızca fiziksel mağaza üzerinden değil, Instagram, TikTok, WhatsApp, Trendyol, Hepsiburada, Dolap, Gardrops ve benzeri dijital kanallar üzerinden de yürütmektedir. Ancak bu işletmelerin çoğu ürün paylaşımı, fiyatlandırma, stok takibi ve kampanya yönetimi konularında profesyonel bir karar destek sistemine sahip değildir. Ürün fotoğrafı rastgele çekilmekte, paylaşım saatleri sezgisel seçilmekte, indirim oranları deneme yanılma ile belirlenmekte ve kampanyaların gerçek etkisi çoğu zaman ölçülememektedir.
+
+Bu proje, tam olarak bu probleme çözüm üretmek amacıyla düşünülmüştür. Uygulama; işletmenin elindeki ürünü yalnızca listeleyen bir araç olmayacak, aynı zamanda o ürünün nasıl daha iyi satılabileceğini analiz eden bir akıllı asistan olacaktır. Sistem, ürünün görsel kalitesini inceleyecek, stokta kalma riskini tahmin edecek, sosyal medya için içerik önerisi oluşturacak ve en uygun kampanya stratejisini belirlemeye çalışacaktır.
+
+\infobox{
+\textbf{Ana amaç:} Küçük işletmelerin ve online satış yapan satıcıların ürünlerini doğru fiyat, doğru içerik, doğru indirim ve doğru paylaşım zamanı ile daha verimli satmasını sağlayan mobil bir yapay zekâ destek sistemi geliştirmek.
+}
+
+% -------------------------------------------------
+\section{2. Projenin Ortaya Çıkış Nedeni}
+
+Küçük işletmelerin temel problemi çoğu zaman ürün bulmak değil, var olan ürünü doğru şekilde satabilmektir. Özellikle online satış tarafında iyi bir ürünün satılabilmesi için yalnızca ürünün kaliteli olması yeterli değildir. Ürünün fotoğrafı, açıklaması, paylaşım zamanı, fiyatı, indirim oranı ve hedeflenen müşteri kitlesi birlikte düşünülmelidir.
+
+Bu noktada aşağıdaki problemler ortaya çıkmaktadır:
+
+\begin{itemize}
+\item Ürün fotoğrafları çoğu zaman satışa uygun kalite ve kompozisyonda hazırlanmamaktadır.
+\item İşletmeler hangi ürünün daha çok ilgi göreceğini önceden tahmin edememektedir.
+\item Stokta bekleyen ürünler zamanında kampanyaya dönüştürülemediği için gelir kaybı oluşmaktadır.
+\item Online satış yapan küçük satıcılar ürün açıklaması, caption ve kampanya metni üretmekte zorlanmaktadır.
+\item İndirim oranları çoğu zaman veriye dayalı değil, rastgele belirlenmektedir.
+\item Kampanyaların gerçekten kaç müşteriye ulaştığı veya kaç satışa dönüştüğü net ölçülememektedir.
+\end{itemize}
+
+Bu proje ile hedeflenen şey, küçük işletmelerin sezgisel karar alma sürecini tamamen ortadan kaldırmak değil; bu süreci yapay zekâ ile destekleyerek daha bilinçli, ölçülebilir ve geliştirilebilir hale getirmektir.
+
+% -------------------------------------------------
+\section{3. Uygulamanın Genel Özellikleri}
+
+EsnafOS AI, işletmenin günlük satış ve kampanya süreçlerini kolaylaştıracak ortak backend kullanan mobil ve web uygulaması olarak tasarlanacaktır. Uygulamanın temel özellikleri aşağıdaki şekilde planlanmaktadır:
+
+\begin{itemize}
+\item \textbf{Ürün ekleme:} İşletme ürün adı, fiyatı, maliyeti, stok miktarı ve ürün fotoğrafını sisteme girecektir.
+\item \textbf{Fotoğraf analizi:} Uygulama ürün fotoğrafının ışık, netlik, kadraj, arka plan ve ürün görünürlüğü açısından satışa uygunluğunu analiz edecektir.
+\item \textbf{Stok ve talep analizi:} Ürünün stokta kalma riski, satış hızı ve kampanya gerekliliği tahmin edilecektir.
+\item \textbf{İçerik üretimi:} Instagram, TikTok, WhatsApp veya ürün ilanı için başlık, açıklama, caption ve kampanya metni üretilecektir.
+\item \textbf{Kampanya önerisi:} Sistem işletmeye hangi ürüne, hangi saatte, ne kadar indirimle kampanya yapılabileceğini önerecektir.
+\item \textbf{QR kupon sistemi:} Kampanyalar için QR kupon oluşturulacak ve kaç kişinin bu kuponu kullandığı takip edilecektir.
+\item \textbf{Performans takibi:} Kampanya sonucunda elde edilen veriler sisteme geri beslenecek ve sonraki önerilerin daha doğru hale gelmesi sağlanacaktır.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\safeimage{gorsel-1.png}
+\caption{EsnafOS AI sistem iş akışı: ürün girişinden performans takibine kadar genel çalışma mantığı.}
+\end{figure}
+
+% -------------------------------------------------
+\section{4. Teknik Modüller ve Kişi Bazlı Sorumluluklar}
+
+Proje üç ana yapay zekâ modülünden ve bu modülleri web ile mobil uygulamaya bağlayan merkezi backend katmanından oluşacaktır. Bu sayede proje ekip içinde net şekilde bölünebilir ve iki istemcide aynı veri ve kararlar gösterilebilir.
+
+\subsection{4.1 Görüntü İşleme Modülü -- Ethem}
+
+Bu modül, Ethem'in ana sorumluluk alanıdır. Ethem'in görevi, işletme tarafından yüklenen ürün fotoğraflarını analiz eden bir görüntü işleme yapısı geliştirmektir. Buradaki amaç yalnızca fotoğraftaki ürünü tanımak değildir; aynı zamanda bu fotoğrafın satışa uygun olup olmadığını değerlendirmektir.
+
+Ethem'in üzerinde çalışması beklenen görevler şunlardır:
+
+\begin{itemize}
+\item Ürün fotoğraflarını kategori bazlı sınıflandırmak.
+\item Fotoğrafın ışık, netlik, kadraj ve arka plan durumunu analiz etmek.
+\item Ürünün görselde ne kadar belirgin olduğunu ölçmek.
+\item Satışa uygunluk için bir görsel kalite skoru üretmek.
+\item Gerektiğinde ürün fotoğrafı için iyileştirme önerileri sunmak.
+\item Görüntüden elde edilen skorları makine öğrenmesi ve optimizasyon modüllerine aktarılabilir hale getirmek.
+\end{itemize}
+
+Bu modülün çıktısı örnek olarak şu şekilde olabilir:
+
+\infobox{
+\textbf{Görüntü çıktısı:} Ürün kategorisi: oyuncak / yapı seti; fotoğraf kalite skoru: 78/100; ışık seviyesi: orta; ürün görünürlüğü: yüksek; arka plan karmaşıklığı: düşük.
+}
+
+\subsection{4.2 Makine Öğrenmesi Modülü -- Beyza}
+
+Bu modül, Beyza'nın ana sorumluluk alanıdır. Beyza'nın görevi, ürün, stok, fiyat, kampanya ve zaman verilerini kullanarak satış ve talep tahmini yapabilecek makine öğrenmesi modelleri geliştirmektir.
+
+Beyza'nın üzerinde çalışması beklenen görevler şunlardır:
+
+\begin{itemize}
+\item Ürün kategorisi, fiyat, stok miktarı, gün, saat ve indirim oranı gibi verilerden anlamlı özellikler çıkarmak.
+\item Ürünün satılma ihtimalini tahmin edecek modeller geliştirmek.
+\item Ürünün stokta kalma riskini tahmin etmek.
+\item Kampanya yapılırsa tahmini satış miktarını veya kampanya başarı ihtimalini hesaplamak.
+\item QR kupon kullanım sayısı veya kampanya dönüşüm oranı gibi ölçümleri tahmin etmeye çalışmak.
+\item Farklı makine öğrenmesi algoritmalarını karşılaştırarak en uygun modeli seçmek.
+\end{itemize}
+
+Bu modülün çıktısı örnek olarak şu şekilde olabilir:
+
+\infobox{
+\textbf{Makine öğrenmesi çıktısı:} Ürünün normal satış tahmini: 10 adet; kampanya ile satış tahmini: 17 adet; stokta kalma riski: yüksek; kampanya başarı ihtimali: %72.
+}
+
+\subsection{4.3 Evrimsel Algoritma ve Karar Optimizasyonu Modülü -- Eren}
+
+Bu modül, Eren'in ana sorumluluk alanıdır. Eren'in görevi, Ethem'in görüntü işleme çıktıları ve Beyza'nın makine öğrenmesi tahminlerini kullanarak işletme için en uygun kampanya kararını üreten optimizasyon sistemini geliştirmektir.
+
+Bu bölüm projenin karar motoru olarak düşünülebilir. Sistem yalnızca ``satış artsın'' mantığıyla çalışmayacaktır. Aynı anda kâr, stok eritme, indirim maliyeti, kampanya süresi ve sosyal medya etkisi gibi birden fazla kriter dikkate alınacaktır.
+
+Eren'in üzerinde çalışması beklenen görevler şunlardır:
+
+\begin{itemize}
+\item En uygun indirim oranını belirlemek.
+\item En uygun kampanya saatini ve paylaşım zamanını seçmek.
+\item Hangi ürünün kampanyaya çıkarılmasının daha mantıklı olduğunu hesaplamak.
+\item Fiyat, indirim, stok ve beklenen satış arasında denge kuran bir uygunluk fonksiyonu tasarlamak.
+\item Genetik algoritma veya çok amaçlı evrimsel algoritmalarla kampanya stratejilerini optimize etmek.
+\item Manuel kampanya yöntemleri ile algoritmik önerileri karşılaştırarak iyileşmeyi ölçmek.
+\item Merkezi backend, hesap, işletme çalışma alanı, ekip rolleri ve plan limitlerini geliştirmek.
+\item Web ve mobil uygulamanın aynı API ve kullanıcı verileriyle çalışmasını sağlamak.
+\end{itemize}
+
+Bu modülün çıktısı örnek olarak şu şekilde olabilir:
+
+\infobox{
+\textbf{Optimizasyon çıktısı:} Lego Seti ürünü için %15 indirim, 15:00--17:00 kampanya aralığı, 13:30 paylaşım saati ve Instagram Story kullanımı önerilmektedir.
+}
+
+% -------------------------------------------------
+\section{5. Görev Dağılımı}
+
+Aşağıdaki görev dağılımı, ekipteki herkesin kendi çalışma alanını net şekilde anlayabilmesi için hazırlanmıştır. Belge daha sonra yapay zekâya yüklendiğinde, her ekip üyesi kendi ismini sorarak görevlerini açık şekilde görebilmelidir.
+
+\subsection{Beyza'nın Görevleri -- Makine Öğrenmesi}
+
+\begin{itemize}
+\item Satış, stok, fiyat ve kampanya verileri için uygun veri yapısını belirlemek.
+\item Makine öğrenmesi modeli için kullanılacak değişkenleri seçmek.
+\item Satış tahmini ve kampanya başarısı tahmini için model geliştirmek.
+\item Stokta kalma riskini hesaplayacak sınıflandırma veya regresyon modeli kurmak.
+\item Model performansını accuracy, F1-score, MAE, RMSE gibi metriklerle değerlendirmek.
+\item Elde edilen tahminleri Eren'in optimizasyon modülüne aktarılabilir formatta hazırlamak.
+\end{itemize}
+
+\subsection{Ethem'in Görevleri -- Görüntü İşleme}
+
+\begin{itemize}
+\item Ürün fotoğrafları için örnek veri seti oluşturmak veya uygun açık veri setlerini incelemek.
+\item Ürün görsellerinde kategori, kalite ve görünürlük analizi yapmak.
+\item Fotoğraftan ışık, netlik, kadraj ve arka plan gibi ölçülebilir skorlar üretmek.
+\item Satışa uygunluk skoru oluşturmak.
+\item Görüntü işleme çıktılarının Beyza'nın tahmin modeline ve Eren'in optimizasyon modülüne nasıl aktarılacağını belirlemek.
+\item Görüntü işleme modelinin başarısını uygun metriklerle raporlamak.
+\end{itemize}
+
+\subsection{Eren'in Görevleri -- Evrimsel Algoritmalar}
+
+\begin{itemize}
+\item Kampanya stratejisi için optimize edilecek değişkenleri belirlemek.
+\item Fiyat, indirim oranı, kampanya saati, paylaşım zamanı ve ürün seçimini temsil eden çözüm yapısını tasarlamak.
+\item Görüntü işleme ve makine öğrenmesi çıktılarını optimizasyon sistemine girdi olarak almak.
+\item Çok amaçlı bir uygunluk fonksiyonu hazırlamak.
+\item Genetik algoritma veya uygun bir evrimsel algoritma ile en iyi kampanya kombinasyonlarını üretmek.
+\item Algoritmanın manuel karar verme yöntemlerine göre avantajını deneysel olarak göstermek.
+\end{itemize}
+
+% -------------------------------------------------
+\section{6. MVP Kapsamı}
+
+MVP, yani minimum uygulanabilir ürün, projenin tüm özellikleriyle değil; en temel ve test edilebilir özellikleriyle çalışan ilk sürümüdür. MVP'nin amacı, fikrin gerçek kullanıcı üzerinde denenebilmesini sağlamaktır. Bu proje için MVP, özellikle online satış ve e-ticaret yapan küçük işletmelerin temel satış problemlerini çözmeye odaklanacaktır.
+
+İlk MVP'de hedef, bir işletmenin ürününü sisteme ekleyip stok bilgisini girmesi, ürün fotoğrafı yüklemesi, sistemden kampanya önerisi alması ve bu kampanyayı QR kupon ile takip edebilmesidir. Bu yapı sayesinde uygulama, online satış yapan küçük satıcılar için ürün listeleme, içerik üretme, kampanya oluşturma ve performans ölçme süreçlerini tek bir akışta birleştirecektir.
+
+\subsection{MVP'de Olacak Özellikler}
+
+\begin{itemize}
+\item Ürün ekleme ve stok bilgisi girme.
+\item Ürün fotoğrafı yükleme.
+\item Ürün fotoğrafı için satışa uygunluk skoru üretme.
+\item Online satış veya sosyal medya paylaşımı için ürün açıklaması/caption oluşturma.
+\item Basit satış ve stokta kalma riski tahmini.
+\item İndirim oranı ve kampanya zamanı önerisi.
+\item QR kupon oluşturma ve kullanım sayısını takip etme.
+\item Kampanya sonucu için temel performans raporu oluşturma.
+\end{itemize}
+
+\subsection{MVP'de İlk Aşamada Olmayacak Özellikler}
+
+\begin{itemize}
+\item Tam otomatik Instagram veya TikTok paylaşımı.
+\item POS, muhasebe, kargo veya pazaryeri entegrasyonu.
+\item Geniş ölçekli müşteri tarafı marketplace sistemi.
+\item Büyük reklam yönetimi paneli.
+\item Tüm sektörleri kapsayan genel işletme yazılımı.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\safeimage{gorsel-2.png}
+\caption{EsnafOS AI web ve mobil MVP ekranları: ürün girişi, analiz, kampanya önerisi ve QR performans takibi.}
+\end{figure}
+
+% -------------------------------------------------
+\section{7. Gelir Modeli}
+
+Bu proje yalnızca akademik olarak geliştirilecek bir sistem değil, aynı zamanda gelir getirme potansiyeli olan web ve mobil tabanlı bir hizmet fikridir. Projenin gelir modeli, doğrudan işletmelerin satışlarını artırma vaadi üzerine kurulabilir. Çünkü bu uygulamanın sunduğu değer, işletmenin daha fazla ürün satmasına, stokta kalan ürünleri azaltmasına ve kampanyalarını daha bilinçli yönetmesine yardımcı olmasıdır.
+
+Başlangıç için gerçekçi gelir modelleri şunlardır:
+
+\begin{itemize}
+\item \textbf{Aylık abonelik:} İşletmeler belirli bir ücret karşılığında uygulamayı düzenli kullanabilir.
+\item \textbf{Kredi sistemi:} Her ürün analizi, kampanya önerisi veya caption üretimi için kredi kullanılabilir.
+\item \textbf{QR kupon komisyonu:} QR kupon ile kullanılan kampanyalardan küçük bir hizmet bedeli alınabilir.
+\item \textbf{Premium raporlar:} İşletmelere haftalık satış, stok ve kampanya performans raporları sunulabilir.
+\item \textbf{Ajans paketi:} Birden fazla işletmenin sosyal medya ve kampanya yönetimini yapan ajanslar için özel panel geliştirilebilir.
+\end{itemize}
+
+Bu gelir modeli başlangıçta küçük görünebilir; fakat uygulama gerçek işletme verileriyle çalışmaya başladığında daha güçlü hale gelebilir. Özellikle online satış yapan küçük satıcılar, kafeler, tatlıcılar, oyuncak satıcıları ve butik işletmeler için ``daha iyi içerik + daha doğru kampanya + daha ölçülebilir satış'' birleşimi ödeme yapılabilir bir hizmete dönüşebilir.
+
+% -------------------------------------------------
+\section{8. Genel Değerlendirme ve Hedef}
+
+Bu proje; yapay zekâ, görüntü işleme, makine öğrenmesi ve evrimsel algoritmaları gerçek bir ticari problem üzerinde birleştirme denemesidir.
+
+Bu süreçte her ekip üyesi kendi alanında ayrı bir teknik modül geliştirecek, fakat sonunda bu modüller ortak bir sistemde birleşecektir. Böylece proje hem TÜBİTAK 2209-A kapsamında ayrı araştırma başlıklarına ayrılabilecek hem de daha büyük bir girişim veya ileri seviye proje fikrine dönüşebilecektir.
+
+\infobox{
+\textbf{Genel hedefimiz:} Küçük işletmelerin satış kararlarını daha bilinçli, ölçülebilir ve veriye dayalı hale getiren; ekip olarak üzerinde çalışabileceğimiz, geliştirilebilir ve gerçek hayatta karşılığı olan yapay zekâ destekli web ve mobil uygulama ortaya koymak.
+}
+
+\end{document}

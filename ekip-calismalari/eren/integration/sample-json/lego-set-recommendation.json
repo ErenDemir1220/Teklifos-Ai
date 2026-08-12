@@ -1,0 +1,125 @@
+{
+  "mode": "ready",
+  "status": "recommended",
+  "applicable": true,
+  "effective_settings": {
+    "profit_target_percentage": 0,
+    "max_automatic_discount_percentage": 30,
+    "goals": [
+      {"goal": "clear_stock", "priority": 1},
+      {"goal": "maximize_profit", "priority": 2},
+      {"goal": "increase_sales", "priority": 3}
+    ]
+  },
+  "system_recommendation": {
+    "source": "system",
+    "can_apply": true,
+    "discount": {
+      "discount_type": "percentage",
+      "value": 30,
+      "amount": 59.7,
+      "percentage": 30.0
+    },
+    "discounted_price": 139.3,
+    "unit_gross_profit": 49.3,
+    "profit_percentage_on_cost": 54.78,
+    "campaign_start": "2026-07-15T12:00:00+03:00",
+    "campaign_end": "2026-07-17T18:00:00+03:00",
+    "share_time": "2026-07-15T10:00:00+03:00",
+    "platform": "instagram",
+    "reasons": [
+      "Birincil amaç stok eritmek; %30 indirim bu önceliği destekliyor.",
+      "İndirim, otomatik sınırı ve seçilen kâr hedefini koruyor.",
+      "instagram adayı ML tarafından %72 başarı olasılığıyla skorlandı.",
+      "ML amaç önerisi kullanıcı önceliğini %81 güvenle destekliyor."
+    ],
+    "warnings": []
+  },
+  "final_decision": {
+    "source": "system",
+    "can_apply": true,
+    "discount": {
+      "discount_type": "percentage",
+      "value": 30,
+      "amount": 59.7,
+      "percentage": 30.0
+    },
+    "discounted_price": 139.3,
+    "unit_gross_profit": 49.3,
+    "profit_percentage_on_cost": 54.78,
+    "campaign_start": "2026-07-15T12:00:00+03:00",
+    "campaign_end": "2026-07-17T18:00:00+03:00",
+    "share_time": "2026-07-15T10:00:00+03:00",
+    "platform": "instagram",
+    "reasons": [
+      "Birincil amaç stok eritmek; %30 indirim bu önceliği destekliyor.",
+      "İndirim, otomatik sınırı ve seçilen kâr hedefini koruyor.",
+      "instagram adayı ML tarafından %72 başarı olasılığıyla skorlandı.",
+      "ML amaç önerisi kullanıcı önceliğini %81 güvenle destekliyor."
+    ],
+    "warnings": []
+  },
+  "decision_score": 79.72,
+  "estimated_additional_revenue": 975.1,
+  "warnings": [],
+  "alternative_recommendations": [
+    {
+      "rank": 2,
+      "decision": {
+        "source": "system",
+        "can_apply": true,
+        "discount": {
+          "discount_type": "fixed_amount",
+          "value": 50,
+          "amount": 50.0,
+          "percentage": 25.13
+        },
+        "discounted_price": 149.0,
+        "unit_gross_profit": 59.0,
+        "profit_percentage_on_cost": 65.56,
+        "campaign_start": "2026-07-15T12:00:00+03:00",
+        "campaign_end": "2026-07-17T18:00:00+03:00",
+        "share_time": "2026-07-15T10:00:00+03:00",
+        "platform": "instagram",
+        "reasons": [
+          "Birincil amaç stok eritmek; 50.00 TL indirim bu önceliği destekliyor.",
+          "İndirim, otomatik sınırı ve seçilen kâr hedefini koruyor.",
+          "instagram adayı ML tarafından %72 başarı olasılığıyla skorlandı.",
+          "ML amaç önerisi kullanıcı önceliğini %81 güvenle destekliyor."
+        ],
+        "warnings": []
+      },
+      "decision_score": 77.11,
+      "estimated_additional_revenue": 1043.0
+    },
+    {
+      "rank": 3,
+      "decision": {
+        "source": "system",
+        "can_apply": true,
+        "discount": {
+          "discount_type": "percentage",
+          "value": 25,
+          "amount": 49.75,
+          "percentage": 25.0
+        },
+        "discounted_price": 149.25,
+        "unit_gross_profit": 59.25,
+        "profit_percentage_on_cost": 65.83,
+        "campaign_start": "2026-07-15T12:00:00+03:00",
+        "campaign_end": "2026-07-17T18:00:00+03:00",
+        "share_time": "2026-07-15T10:00:00+03:00",
+        "platform": "instagram",
+        "reasons": [
+          "Birincil amaç stok eritmek; %25 indirim bu önceliği destekliyor.",
+          "İndirim, otomatik sınırı ve seçilen kâr hedefini koruyor.",
+          "instagram adayı ML tarafından %72 başarı olasılığıyla skorlandı.",
+          "ML amaç önerisi kullanıcı önceliğini %81 güvenle destekliyor."
+        ],
+        "warnings": []
+      },
+      "decision_score": 77.04,
+      "estimated_additional_revenue": 1044.75
+    }
+  ]
+}

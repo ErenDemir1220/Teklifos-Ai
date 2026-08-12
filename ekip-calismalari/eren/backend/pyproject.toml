@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esnafos-backend"
+version = "0.1.0"
+description = "Central API and persistence layer for EsnafOS AI"
+requires-python = ">=3.10"
+dependencies = [
+  "alembic>=1.16,<2.0",
+  "fastapi[standard]>=0.115,<1.0",
+  "PyJWT>=2.10,<3.0",
+  "psycopg[binary]>=3.2,<4.0",
+  "pwdlib[argon2]>=0.2,<1.0",
+  "qrcode[pil]>=8.0,<9.0",
+  "sqlmodel>=0.0.24,<1.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "httpx>=0.28,<1.0",
+  "jsonschema[format]>=4.24,<5.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

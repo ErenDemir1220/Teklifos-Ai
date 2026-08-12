@@ -1,0 +1,321 @@
+\documentclass[10pt,a4paper]{article}
+
+% -------------------------------------------------
+% Temel Paketler
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish]{babel}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{newtxtext,newtxmath}
+
+\geometry{
+top=1.7cm,
+bottom=1.7cm,
+left=1.8cm,
+right=1.8cm
+}
+
+\setstretch{1.05}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\hypersetup{
+colorlinks=true,
+linkcolor=black,
+urlcolor=black
+}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.3em, itemsep=1pt, topsep=2pt}
+
+% -------------------------------------------------
+% Özel Kutular
+% -------------------------------------------------
+\newcommand{\infobox}[1]{
+\begin{center}
+\fbox{
+\begin{minipage}{0.92\textwidth}
+\vspace{0.12cm}
+#1
+\vspace{0.12cm}
+\end{minipage}
+}
+\end{center}
+}
+
+% -------------------------------------------------
+% Doküman
+% -------------------------------------------------
+\begin{document}
+
+\begin{center}
+{\Huge \textbf{EsnafOS AI}}\\[6pt]
+{\large \textbf{Mini Fizibilite ve MVP Planı}}
+\end{center}
+
+\vspace{0.2cm}
+
+% -------------------------------------------------
+\section*{1. Proje Amacı}
+
+EsnafOS AI, online satış yapan küçük satıcıların ve küçük e-ticaret işletmelerinin ürünlerini daha verimli satabilmesi için geliştirilecek yapay zekâ destekli web ve mobil uygulama fikridir. Projenin temel amacı; ürün fotoğrafı, fiyat, maliyet, stok miktarı ve kampanya verilerini birlikte analiz ederek işletmeye daha doğru satış ve kampanya kararları sunmaktır.
+
+Bu proje özellikle sosyal medya veya küçük ölçekli dijital satış kanalları üzerinden ürün satan kullanıcıların karşılaştığı şu problemlere çözüm üretmeyi hedefler: ürünün nasıl sunulacağına karar verememek, doğru fiyat ve indirim oranını belirleyememek, stokta kalan ürünleri zamanında kampanyaya dönüştürememek, sosyal medya için etkili ürün açıklaması hazırlayamamak ve yapılan kampanyanın sonucunu ölçememek.
+
+EsnafOS AI, bu problemleri aynı merkezi backend'i kullanan web ve mobil akışta birleştirerek kullanıcının ürünü sisteme eklemesini, ekip havuzuyla yönetmesini, ürün görselinin analiz edilmesini, satış potansiyeli ve stok riskinin tahmin edilmesini, uygun kampanya önerisinin oluşturulmasını ve QR kupon ile kampanya performansının takip edilmesini sağlayacaktır.
+
+\infobox{
+\textbf{Temel hedef:} İlk 2 ay içinde çalışan bir MVP ortaya çıkarmak, 4. aya doğru ise yapay zekâ ve optimizasyon modülleri daha güçlü hale getirilmiş, sunulabilir bir ürün prototipine yaklaşmak.
+}
+
+% -------------------------------------------------
+\section*{2. Hedef Kullanıcı ve İlk Kullanım Alanı}
+
+Projenin ilk hedef kullanıcı kitlesi, online satış yapan küçük satıcılar ve küçük e-ticaret işletmeleridir. Bu kapsamda Instagram, TikTok, WhatsApp, Shopier, Dolap, Gardrops veya benzeri kanallardan ürün satışı yapan kişiler uygulamanın ilk kullanıcı profili olarak düşünülebilir.
+
+İlk MVP aşamasında proje geniş bir işletme yönetim sistemi olarak değil, ürün satışı ve kampanya önerisi odaklı web ve mobil uygulama olarak sınırlandırılacaktır. Bu nedenle ilk örnek ürün olarak ``Lego Seti'' veya ``Oyuncak Blok Seti'' gibi görsel olarak kolay anlaşılabilir ve online satışa uygun bir ürün seçilecektir.
+
+İlk kullanım senaryosu şu şekilde olacaktır:
+
+\begin{enumerate}
+\item Satıcı uygulamaya ürününü ekler.
+\item Ürün fotoğrafını yükler.
+\item Fiyat, maliyet ve stok miktarını girer.
+\item Sistem ürün fotoğrafını analiz eder.
+\item Sistem satış potansiyeli ve stokta kalma riskini tahmin eder.
+\item Sistem kampanya önerisi ve paylaşım metni oluşturur.
+\item QR kupon kodu üretilir.
+\item Kampanya performansı temel metriklerle takip edilir.
+\end{enumerate}
+
+% -------------------------------------------------
+\section*{3. MVP Tanımı}
+
+MVP, yani minimum uygulanabilir ürün, projenin tüm özellikleriyle değil; en temel ve test edilebilir haliyle çalışan ilk sürümüdür. Bu projede MVP'nin amacı, EsnafOS AI fikrinin gerçek bir uygulama akışı içinde çalışıp çalışmadığını göstermektir.
+
+İlk MVP'de hedef, gelişmiş ve kusursuz yapay zekâ modelleri oluşturmak değil; ürün ekleme, görsel analiz, satış/stok tahmini, kampanya önerisi ve QR kupon akışını uçtan uca çalışır hale getirmektir.
+
+\subsection*{2. Ay Sonunda Çıkması Hedeflenen MVP Özellikleri}
+
+\begin{itemize}
+\item Kullanıcı ürün adı, fiyat, maliyet ve stok miktarı girebilecek.
+\item Kullanıcı ürün fotoğrafı yükleyebilecek.
+\item Sistem ürün fotoğrafı için basit bir kalite skoru gösterecek.
+\item Sistem stokta kalma riski ve satış potansiyeli gösterecek.
+\item Sistem önerilen indirim oranını hesaplayacak.
+\item Sistem kampanya saati ve paylaşım saati önerecek.
+\item Sistem sosyal medya için kısa kampanya metni oluşturacak.
+\item Sistem QR kupon kodu üretecek.
+\item Sistem basit performans ekranı gösterecek.
+\item Tek ürün üzerinden uçtan uca demo yapılabilecek.
+\end{itemize}
+
+\subsection*{MVP'de İlk Aşamada Yer Almayacak Özellikler}
+
+\begin{itemize}
+\item Tam otomatik Instagram veya TikTok paylaşımı.
+\item POS, muhasebe, kargo veya pazaryeri entegrasyonu.
+\item Gerçek ödeme alma sistemi.
+\item Geniş müşteri tarafı marketplace yapısı.
+\item Gelişmiş reklam yönetimi.
+\item Çok şubeli işletme paneli.
+\item Tam profesyonel stok yönetim sistemi.
+\end{itemize}
+
+Bu sınırlandırma, projenin ilk iki ay içinde gerçekten çalışabilir bir ürün haline gelmesi için yapılmaktadır. Genişletme özellikleri 3. ve 4. ay sonrasına bırakılacaktır.
+
+% -------------------------------------------------
+\section*{4. Teknik Fizibilite}
+
+Projenin teknik olarak yapılabilirliği üç temel modül üzerinden değerlendirilecektir: görüntü işleme, makine öğrenmesi ve evrimsel algoritma destekli karar optimizasyonu.
+
+\subsection*{4.1 Görüntü İşleme Fizibilitesi}
+
+İlk MVP'de görüntü işleme modülü tam gelişmiş bir ürün tanıma sistemi olmak zorunda değildir. İlk aşamada ürün fotoğrafı üzerinden basit görsel kalite skorları üretilebilir. Bu skorlar; ışık seviyesi, netlik, arka plan karmaşıklığı ve ürün görünürlüğü gibi kriterler üzerinden hesaplanabilir.
+
+Bu yaklaşım, MVP için teknik olarak yapılabilir ve hızlı geliştirilebilir bir çözümdür. Daha sonraki aşamalarda ürün kategorisi sınıflandırma, nesne tespiti veya daha gelişmiş görsel kalite değerlendirme modelleri eklenebilir.
+
+\subsection*{4.2 Makine Öğrenmesi Fizibilitesi}
+
+İlk aşamada gerçek satış verisi bulunmayabilir. Bu nedenle makine öğrenmesi modülü başlangıçta sentetik veri, örnek veri veya kural destekli tahmin fonksiyonlarıyla çalıştırılabilir. MVP'nin amacı, tahmin sisteminin uygulama akışında nasıl yer alacağını göstermektir.
+
+İlk sürümde satış potansiyeli, stokta kalma riski ve kampanya başarı ihtimali gibi çıktılar basit modellerle üretilebilir. 3. ve 4. ayda gerçek kullanıcı verisi veya daha geniş örnek veriyle modeller geliştirilebilir.
+
+\subsection*{4.3 Evrimsel Algoritma Fizibilitesi}
+
+Evrimsel algoritma modülü, projenin karar motoru olarak çalışacaktır. İlk MVP'de bu modül tam kapsamlı çok amaçlı optimizasyon yapmak zorunda değildir. Başlangıçta fiyat, maliyet, stok miktarı, satış potansiyeli ve görsel kalite skoru gibi değişkenleri kullanarak basit bir kampanya önerisi üretmesi yeterlidir.
+
+İlk sürümde sistem belirli indirim seçenekleri arasından en uygun olanı seçebilir. Örneğin %5, %10, %15 ve %20 indirim seçenekleri karşılaştırılabilir. Daha sonraki aşamada genetik algoritma veya çok amaçlı evrimsel algoritma kullanılarak öneri sistemi geliştirilebilir.
+
+% -------------------------------------------------
+\section*{5. Zaman Fizibilitesi}
+
+Projenin zaman hedefi iki aşamalıdır. İlk hedef, en geç 2. ay sonunda çalışan bir MVP çıkarmaktır. İkinci hedef ise 4. aya doğru sistemi daha gelişmiş, sunulabilir ve teknik olarak daha güçlü bir ürüne yaklaştırmaktır.
+
+\subsection*{1. Ay: Temel Altyapı ve MVP İskeleti}
+
+Bu ayda ürünün temel akışı oluşturulacaktır. Web ve mobil uygulama ekranları, örnek veri formatı, basit analiz çıktıları ve modüllerin ilk bağlantı yapısı hazırlanacaktır.
+
+1. ay sonunda beklenenler:
+
+\begin{itemize}
+\item Ürün girişi ekranı tasarlanmış olacak.
+\item Fotoğraf ve stok analizi ekranı tasarlanmış olacak.
+\item Kampanya önerisi ekranı tasarlanmış olacak.
+\item QR kupon ve performans ekranı tasarlanmış olacak.
+\item Ortak veri formatı belirlenecek.
+\item Görüntü işleme, makine öğrenmesi ve optimizasyon modülleri için ilk basit çıktı formatları hazırlanacak.
+\end{itemize}
+
+\subsection*{2. Ay: Çalışan MVP}
+
+Bu ayda temel uygulama akışı çalışır hale getirilecektir. Gerekirse bazı yapay zekâ çıktıları ilk aşamada mock veya basit fonksiyonlarla üretilecek, ancak kullanıcı gözünden uçtan uca çalışan bir demo oluşturulacaktır.
+
+2. ay sonunda beklenenler:
+
+\begin{itemize}
+\item Ürün ekleme çalışacak.
+\item Fotoğraf yükleme çalışacak.
+\item Fotoğraf kalite skoru gösterilecek.
+\item Satış potansiyeli ve stok riski gösterilecek.
+\item Kampanya önerisi oluşturulacak.
+\item Kampanya metni üretilecek.
+\item QR kupon kodu oluşturulacak.
+\item Performans ekranı görüntülenecek.
+\item Tek ürün üzerinden demo yapılabilecek.
+\end{itemize}
+
+\subsection*{3. Ay: Yapay Zekâ Modüllerini Güçlendirme}
+
+Bu ayda MVP çalışır halde olduğu için teknik modüller güçlendirilecektir. Görüntü işleme, makine öğrenmesi ve evrimsel algoritma tarafındaki basit yapılar daha anlamlı hale getirilecektir.
+
+3. ayda hedeflenenler:
+
+\begin{itemize}
+\item Görüntü işleme skorları daha açıklanabilir hale getirilecek.
+\item Satış ve stok tahmini için daha gerçekçi model denemeleri yapılacak.
+\item Kampanya önerisi kural tabanlı yapıdan evrimsel algoritmaya doğru geliştirilecek.
+\item Birden fazla ürün senaryosu denenmeye başlanacak.
+\item Modüller arasındaki veri aktarımı düzenlenecek.
+\end{itemize}
+
+\subsection*{4. Ay: Entegrasyon, Test ve Sunulabilir Ürün}
+
+Bu ayda proje, yalnızca çalışan bir demo olmaktan çıkarılıp sunulabilir bir ürün prototipine yaklaştırılacaktır. Arayüz düzenlenecek, modüller birleştirilecek, testler yapılacak ve raporlama hazırlanacaktır.
+
+4. ayda hedeflenenler:
+
+\begin{itemize}
+\item Uygulama ekranları düzenlenecek.
+\item Modüller ortak akışta daha stabil çalışacak.
+\item Test senaryoları hazırlanacak.
+\item Demo akışı netleştirilecek.
+\item Proje raporu ve sunum dokümanları güncellenecek.
+\item 2209-A alt proje başlıkları için teknik yöntem bölümleri hazırlanacak.
+\end{itemize}
+
+% -------------------------------------------------
+\section*{6. Ekip Fizibilitesi}
+
+Projenin yapılabilirliği, ekip üyelerinin görevlerinin net ayrılmasıyla artırılacaktır. Her kişi farklı bir teknik alana odaklanacak, ancak çıktı formatları ortak uygulama akışına uyumlu şekilde hazırlanacaktır.
+
+\subsection*{Beyza: Makine Öğrenmesi}
+
+Beyza, ürün, stok, fiyat, indirim ve kampanya verileri üzerinden satış potansiyeli, stokta kalma riski ve kampanya başarı ihtimali tahmini geliştirecektir. İlk MVP aşamasında basit tahmin fonksiyonları veya sentetik veriyle çalışan modeller kullanılabilir. Daha sonraki aşamada model performansı artırılacaktır.
+
+\subsection*{Ethem: Görüntü İşleme}
+
+Ethem, ürün fotoğrafı üzerinden görsel kalite ve satışa uygunluk skorları üretmekten sorumlu olacaktır. İlk MVP aşamasında ışık, netlik, arka plan ve ürün görünürlüğü gibi basit skorlar yeterli olacaktır. Sonraki aşamada ürün kategorisi veya daha gelişmiş görüntü analizi eklenebilir.
+
+\subsection*{Eren: Evrimsel Algoritmalar ve Entegrasyon}
+
+Eren, Beyza ve Ethem'den gelen çıktıları kullanarak kampanya önerisi üreten karar motorunu geliştirecektir. İlk aşamada basit karar kuralları kullanılabilir. Daha sonra genetik algoritma veya çok amaçlı evrimsel optimizasyon ile indirim oranı, kampanya saati, paylaşım zamanı ve platform seçimi optimize edilecektir.
+
+% -------------------------------------------------
+\section*{7. İlk Demo Senaryosu}
+
+İlk demo senaryosu ``Lego Seti'' ürünü üzerinden gösterilecektir.
+
+Kullanıcı uygulamaya şu bilgileri girer:
+
+\begin{itemize}
+\item Ürün adı: Lego Seti
+\item Kategori: Oyuncak / Yapı Seti
+\item Fiyat: 199 TL
+\item Maliyet: 90 TL
+\item Stok miktarı: 48
+\item Ürün fotoğrafı: yüklendi
+\end{itemize}
+
+Sistem analiz sonucunda şu çıktıları üretir:
+
+\begin{itemize}
+\item Fotoğraf kalite skoru: 78/100
+\item Stokta kalma riski: yüksek
+\item Satış potansiyeli: orta-yüksek
+\item Önerilen indirim: %15
+\item Kampanya saati: 15:00--17:00
+\item Paylaşım saati: 13:30
+\item Platform: Instagram Story
+\item QR kupon kodu: LEGO15
+\end{itemize}
+
+Bu demo, projenin temel mantığını göstermek için yeterlidir. Daha sonraki aşamalarda farklı ürünler ve farklı kampanya senaryoları eklenebilir.
+
+% -------------------------------------------------
+\section*{8. Temel Riskler ve Önlemler}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{4.1cm} p{4.6cm} p{6.3cm}}
+\toprule
+\textbf{Risk} & \textbf{Etkisi} & \textbf{Önlem} \\
+\midrule
+Gerçek satış verisi bulunamaması &
+Makine öğrenmesi modeli zayıf kalabilir &
+İlk aşamada sentetik veri ve mock veri kullanılacak. \\
+\midrule
+Görüntü işleme modülünün yetişmemesi &
+Fotoğraf analizi eksik kalabilir &
+İlk MVP'de kural tabanlı kalite skoru kullanılacak. \\
+\midrule
+Evrimsel algoritmanın geç tamamlanması &
+Kampanya önerisi basit kalabilir &
+İlk aşamada basit karar fonksiyonu, sonra genetik algoritma kullanılacak. \\
+\midrule
+Uygulama kapsamının büyümesi &
+2 ayda MVP çıkmayabilir &
+MVP kapsamı ürün ekleme, analiz, kampanya ve QR ile sınırlandırılacak. \\
+\midrule
+Sosyal medya entegrasyonlarının zor olması &
+Otomatik paylaşım yapılamayabilir &
+İlk aşamada manuel paylaşım metni üretilecek. \\
+\midrule
+Ekip üyelerinin çıktılarının uyumsuz olması &
+Entegrasyon zorlaşabilir &
+Ortak JSON/veri formatı baştan belirlenecek. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -------------------------------------------------
+\section*{9. Sonuç}
+
+EsnafOS AI projesi, küçük işletmelerin ve online satış yapan satıcıların ürünlerini daha bilinçli ve veriye dayalı şekilde pazarlayabilmesini hedefleyen uygulanabilir web ve mobil uygulama fikridir. Proje, ilk aşamada geniş bir işletme yönetim sistemi olmaktan çok, merkezi hesap ve ekip havuzu üzerinden ürün ekleme, analiz, kampanya önerisi ve QR performans takibine odaklanan bir MVP olarak geliştirilecektir.
+
+İlk 2 ayda çalışan bir demo çıkarılması, 3. ve 4. aylarda ise yapay zekâ ve optimizasyon modüllerinin güçlendirilmesi hedeflenmektedir. Bu yaklaşım sayesinde proje hem staj sürecinde ilerletilebilir hem de daha sonra TÜBİTAK, girişimcilik veya daha büyük yazılım projeleri için temel oluşturabilir.
+
+\infobox{
+\textbf{Genel hedef:} Projeyi önce küçük ama çalışan bir MVP olarak ayağa kaldırmak, ardından gerçekçi yapay zekâ modülleri ve daha güçlü kampanya optimizasyonu ile geliştirilebilir bir ürün prototipine dönüştürmek.
+}
+
+\end{document}

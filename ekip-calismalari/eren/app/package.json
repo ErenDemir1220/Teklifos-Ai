@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "expo-camera": "^57.0.3",
+    "react-native-qrcode-svg": "^6.3.21",
+    "react-native-svg": "^15.15.5"
+  }
+}

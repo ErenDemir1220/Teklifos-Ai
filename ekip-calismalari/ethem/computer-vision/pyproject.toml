@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esnafos-cv"
+version = "0.1.0"
+description = "Explainable product photo quality analysis service for EsnafOS AI"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi[standard]>=0.115,<1.0",
+  "Pillow>=11.0,<13.0",
+]
+
+[project.optional-dependencies]
+test = ["httpx>=0.28,<1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

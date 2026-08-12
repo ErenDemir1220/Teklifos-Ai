@@ -1,0 +1,1 @@
+"""TEKLİFOS service-management domain."""

@@ -1,0 +1,387 @@
+\documentclass[10pt,a4paper]{article}
+
+% -------------------------------------------------
+% Temel Paketler
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish]{babel}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{newtxtext,newtxmath}
+
+\geometry{
+    top=1.7cm,
+    bottom=1.7cm,
+    left=1.8cm,
+    right=1.8cm
+}
+
+\setstretch{1.04}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black
+}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.3em, itemsep=1pt, topsep=2pt}
+
+% -------------------------------------------------
+% Özel Kutular
+% -------------------------------------------------
+\newcommand{\infobox}[1]{
+\begin{center}
+\fbox{
+\begin{minipage}{0.92\textwidth}
+\vspace{0.12cm}
+#1
+\vspace{0.12cm}
+\end{minipage}
+}
+\end{center}
+}
+
+% -------------------------------------------------
+% Doküman
+% -------------------------------------------------
+\begin{document}
+
+\begin{center}
+    {\Huge \textbf{EsnafOS AI}}\\[6pt]
+    {\large \textbf{Gereksinimler ve Kabul Kriterleri Dokümanı}}\\[4pt]
+\end{center}
+
+\vspace{0.2cm}
+
+% -------------------------------------------------
+\section*{1. Dokümanın Amacı}
+
+Bu dokümanın amacı, EsnafOS AI projesinin kullanıcı, sistem, fonksiyonel ve fonksiyonel olmayan gereksinimlerini netleştirmektir. Projenin ilk hedefi 2. ay sonunda çalışan bir MVP ortaya koymak olduğu için gereksinimler de bu MVP kapsamına göre sınırlandırılmıştır.
+
+Bu belge; proje geliştirme sürecinde ekibin neyi yapacağını, hangi özelliklerin ilk sürümde bulunacağını, hangi özelliklerin sonraki aşamalara bırakılacağını ve MVP'nin hangi şartlarda başarılı kabul edileceğini tanımlar.
+
+\infobox{
+\textbf{Temel amaç:} EsnafOS AI uygulamasının ilk MVP sürümü için gerekli işlevleri, kalite beklentilerini ve kabul kriterlerini açık hale getirmek.
+}
+
+% -------------------------------------------------
+\section*{2. Proje Kapsamı}
+
+EsnafOS AI, online satış yapan küçük satıcıların ve küçük e-ticaret işletmelerinin ürünlerini daha etkili pazarlayabilmesi için geliştirilecek yapay zekâ destekli web ve mobil uygulamadır. İki istemci aynı merkezi backend, hesap ve işletme verilerini kullanacaktır. İlk MVP sürümünde sistem; kayıt ve doğrulama, ürün yönetimi, ekip çalışma alanı, basit görsel analiz, satış potansiyeli ve stok riski tahmini, kampanya önerisi, QR kupon ve performans ekranı özelliklerini içerecektir.
+
+İlk sürümde odaklanılacak örnek senaryo ``Lego Seti'' veya ``Oyuncak Blok Seti'' gibi online satışa uygun bir ürün üzerinden yürütülecektir. Böylece proje tüm sektörleri kapsayan geniş bir işletme yazılımı olmak yerine, ürün satışı ve kampanya önerisi odaklı daha gerçekçi bir MVP olarak geliştirilecektir.
+
+\subsection*{Kapsamda Olanlar}
+
+\begin{itemize}
+    \item Ürün adı, fiyat, maliyet ve stok miktarı girişi.
+    \item Ürün fotoğrafı yükleme.
+    \item Fotoğraf için temel kalite skoru üretme.
+    \item Satış potansiyeli ve stokta kalma riski gösterme.
+    \item Önerilen indirim oranı, kampanya saati ve paylaşım saati üretme.
+    \item Sosyal medya için kısa kampanya metni oluşturma.
+    \item QR kupon kodu üretme.
+    \item Basit kampanya performans ekranı gösterme.
+    \item Bireysel veya işletme hesabı oluşturma ve e-posta/telefon doğrulama.
+    \item Web ve mobilde aynı hesaptan aynı işletme verilerine erişme.
+    \item Yönetici, düzenleyici ve görüntüleyici rollerine sahip ekip havuzu.
+    \item Ücretsiz ve premium planlara göre merkezi kullanım limitleri.
+\end{itemize}
+
+\subsection*{Kapsamda Olmayanlar}
+
+\begin{itemize}
+    \item Otomatik Instagram veya TikTok paylaşımı.
+    \item POS, muhasebe, kargo veya pazaryeri entegrasyonu.
+    \item Gerçek ödeme sistemi.
+    \item Geniş müşteri tarafı marketplace yapısı.
+    \item Çok şubeli işletme yönetim paneli.
+    \item Tam profesyonel stok ve muhasebe yazılımı.
+\end{itemize}
+
+% -------------------------------------------------
+\section*{3. Paydaşlar ve Kullanıcı Rolleri}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{3.8cm} p{11.2cm}}
+\toprule
+\textbf{Paydaş / Rol} & \textbf{Açıklama} \\
+\midrule
+Online satıcı & Ürünlerini Instagram, TikTok, WhatsApp, Shopier, Dolap veya benzeri kanallar üzerinden satan kullanıcıdır. Uygulamanın ana hedef kullanıcısıdır. \\
+\midrule
+Küçük işletme sahibi & Ürünlerini fiziksel veya dijital kanallar üzerinden satan küçük işletme sahibidir. Ürün stoklarını, fiyatlarını ve kampanyalarını yönetmek ister. \\
+\midrule
+İşletme yöneticisi & İşletme çalışma alanını, ekip üyelerini, ürünleri, planı ve kampanya kararlarını yöneten tek yetkili kullanıcıdır. \\
+\midrule
+Düzenleyici / görüntüleyici & Davetle işletme havuzuna katılır; rolüne göre ortak verileri düzenler veya yalnızca görüntüler. \\
+\midrule
+Proje ekibi & Uygulamanın görüntü işleme, makine öğrenmesi, optimizasyon, backend, web ve mobil taraflarını geliştiren ekiptir. \\
+\midrule
+Danışman / gözlemci & Projenin teknik kapsamını, ilerleme planını ve yazılım mühendisliği sürecine uygunluğunu değerlendiren kişidir. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -------------------------------------------------
+\section*{4. Kullanıcı Gereksinimleri}
+
+Kullanıcı gereksinimleri, uygulamayı kullanacak kişinin sistemden beklediği temel özellikleri ifade eder. EsnafOS AI için ilk MVP kullanıcı gereksinimleri aşağıdaki gibidir.
+
+\begin{longtable}{p{2.2cm} p{12.5cm}}
+\toprule
+\textbf{Kod} & \textbf{Kullanıcı Gereksinimi} \\
+\midrule
+KG-01 & Kullanıcı, uygulamaya ürün adı, fiyat, maliyet ve stok miktarı girebilmelidir. \\
+KG-02 & Kullanıcı, ürün fotoğrafını uygulamaya yükleyebilmelidir. \\
+KG-03 & Kullanıcı, yüklediği ürün fotoğrafı için temel kalite skorunu görebilmelidir. \\
+KG-04 & Kullanıcı, ürünün satış potansiyelini görebilmelidir. \\
+KG-05 & Kullanıcı, ürünün stokta kalma riskini görebilmelidir. \\
+KG-06 & Kullanıcı, sistem tarafından önerilen indirim oranını görebilmelidir. \\
+KG-07 & Kullanıcı, önerilen kampanya saatini ve paylaşım saatini görebilmelidir. \\
+KG-08 & Kullanıcı, sosyal medya paylaşımı için oluşturulan kampanya metnini görebilmelidir. \\
+KG-09 & Kullanıcı, kampanya için QR kupon kodu oluşturabilmelidir. \\
+KG-10 & Kullanıcı, kampanya performansını temel metriklerle görebilmelidir. \\
+KG-11 & Kullanıcı, uygulamayı teknik bilgiye ihtiyaç duymadan kullanabilmelidir. \\
+KG-12 & Kullanıcı, ürün ekleme ve kampanya oluşturma akışını kısa sürede tamamlayabilmelidir. \\
+KG-13 & Kullanıcı, bireysel veya işletme hesabı oluşturabilmeli ve kimlik doğrulamasını tamamlayabilmelidir. \\
+KG-14 & İşletme sahibi, ekip üyelerini düzenleyici veya görüntüleyici rolüyle davet edebilmelidir. \\
+KG-15 & Kullanıcı, web üzerinde başladığı işleme mobilde aynı verilerle devam edebilmelidir. \\
+KG-16 & Kullanıcı, ücretsiz plan limitlerini ve premium plan faydalarını görebilmelidir. \\
+KG-17 & Kullanıcı, ürün bazında kâr hedefini ve otomatik indirim sınırını belirleyebilmelidir. \\
+KG-18 & Kullanıcı, sistem önerisini uyarıyı gördükten sonra bilinçli olarak geçersiz kılabilmelidir. \\
+\bottomrule
+\end{longtable}
+
+% -------------------------------------------------
+\section*{5. Sistem Gereksinimleri}
+
+Sistem gereksinimleri, uygulamanın kullanıcı gereksinimlerini karşılayabilmesi için teknik olarak gerçekleştirmesi gereken davranışları ifade eder.
+
+\begin{longtable}{p{2.2cm} p{12.5cm}}
+\toprule
+\textbf{Kod} & \textbf{Sistem Gereksinimi} \\
+\midrule
+SG-01 & Sistem, ürün bilgilerini veri yapısı içinde saklayabilmelidir. \\
+SG-02 & Sistem, ürün fotoğrafını yükleyebilmeli ve ilgili ürün kaydıyla ilişkilendirebilmelidir. \\
+SG-03 & Sistem, ürün fotoğrafı üzerinden temel görsel kalite skoru üretebilmelidir. \\
+SG-04 & Sistem, ürün fiyatı, maliyet, stok miktarı ve görsel kalite skorunu analiz girdisi olarak kullanabilmelidir. \\
+SG-05 & Sistem, satış potansiyeli ve stokta kalma riski çıktısı üretebilmelidir. \\
+SG-06 & Sistem, kampanya önerisi için indirim oranı, kampanya saati ve paylaşım saati belirleyebilmelidir. \\
+SG-07 & Sistem, sosyal medya paylaşımı için kısa ve anlaşılır kampanya metni oluşturabilmelidir. \\
+SG-08 & Sistem, kampanya için benzersiz veya örnek QR kupon kodu üretebilmelidir. \\
+SG-09 & Sistem, QR kupon kullanım sayısını performans ekranında gösterebilmelidir. \\
+SG-10 & Sistem, analiz ve kampanya önerisi çıktılarını web ve mobil arayüzde aynı değerlerle gösterebilmelidir. \\
+SG-11 & Sistem, ileride görüntü işleme, makine öğrenmesi ve optimizasyon modülleri gerçek modellerle değiştirilebilecek şekilde tasarlanmalıdır. \\
+SG-12 & Sistem, MVP aşamasında local veri, mock veri veya basit backend yapısıyla çalışabilecek şekilde geliştirilebilmelidir. \\
+SG-13 & Sistem, web ve mobil istemciler için tek bir merkezi API ve ilişkisel veritabanı kullanmalıdır. \\
+SG-14 & Sistem, tüm işletme verilerini işletme kimliğiyle ayırmalı ve çalışma alanı dışı erişimi engellemelidir. \\
+SG-15 & Sistem, parolaları güçlü hash ile saklamalı ve oturumları süreli erişim belirteçleriyle yönetmelidir. \\
+SG-16 & Sistem, ücretsiz yapay zekâ haklarını e-posta ve işletme telefonu doğrulanmadan etkinleştirmemelidir. \\
+SG-17 & Sistem, ürün, ekip, kampanya, görsel analiz ve QR limitlerini sunucu tarafında uygulamalıdır. \\
+SG-18 & Sistem, yönetici, düzenleyici ve görüntüleyici rollerini merkezi olarak denetlemelidir. \\
+\bottomrule
+\end{longtable}
+
+% -------------------------------------------------
+\section*{6. Fonksiyonel Gereksinimler}
+
+Fonksiyonel gereksinimler, sistemin doğrudan yapması gereken işlevleri ifade eder.
+
+\begin{longtable}{p{2.2cm} p{12.5cm}}
+\toprule
+\textbf{Kod} & \textbf{Fonksiyonel Gereksinim} \\
+\midrule
+FG-01 & Sistem, kullanıcıdan ürün adı, fiyat, maliyet ve stok miktarı almalıdır. \\
+FG-02 & Sistem, kullanıcının ürün fotoğrafı yüklemesine izin vermelidir. \\
+FG-03 & Sistem, yüklenen ürün fotoğrafını analiz ekranında gösterebilmelidir. \\
+FG-04 & Sistem, fotoğraf kalite skoru üretmelidir. \\
+FG-05 & Sistem, stokta kalma riski üretmelidir. \\
+FG-06 & Sistem, satış potansiyeli üretmelidir. \\
+FG-07 & Sistem, önerilen indirim oranı üretmelidir. \\
+FG-08 & Sistem, kampanya saati ve paylaşım saati önermelidir. \\
+FG-09 & Sistem, sosyal medya için kısa kampanya metni üretmelidir. \\
+FG-10 & Sistem, QR kupon kodu oluşturmalıdır. \\
+FG-11 & Sistem, QR kullanım sayısı ve tahmini ek ciro gibi temel performans verilerini göstermelidir. \\
+FG-12 & Sistem, ürün girişinden performans ekranına kadar uçtan uca demo akışını tamamlayabilmelidir. \\
+FG-13 & Sistem, herkese açık kayıt, giriş, e-posta doğrulama ve işletme telefonu doğrulama akışlarını sağlamalıdır. \\
+FG-14 & Sistem, işletme yöneticisinin ekip daveti göndermesine, erişim kaldırmasına ve yöneticiliği devretmesine izin vermelidir. \\
+FG-15 & Sistem, kullanıcı rolü ve seçili işletmeye göre her API isteğinde yetki kontrolü yapmalıdır. \\
+FG-16 & Sistem, ücretsiz ve premium planların kullanım sayaçlarını işletme havuzu genelinde takip etmelidir. \\
+FG-17 & Sistem, sistem önerisi ile kullanıcı geçersiz kılmasını ayrı kararlar olarak kaydetmelidir. \\
+\bottomrule
+\end{longtable}
+
+% -------------------------------------------------
+\section*{7. Fonksiyonel Olmayan Gereksinimler}
+
+Fonksiyonel olmayan gereksinimler, sistemin nasıl çalışması gerektiğini ifade eder. Bu gereksinimler kalite, kullanılabilirlik, performans, güvenlik ve sürdürülebilirlik gibi başlıkları kapsar.
+
+\begin{longtable}{p{2.2cm} p{4cm} p{8.1cm}}
+\toprule
+\textbf{Kod} & \textbf{Kategori} & \textbf{Fonksiyonel Olmayan Gereksinim} \\
+\midrule
+FOG-01 & Kullanılabilirlik & Web ve mobil arayüzler sade, anlaşılır ve küçük işletme sahiplerinin kolayca kullanabileceği şekilde tasarlanmalıdır. \\
+FOG-02 & Performans & MVP aşamasında ürün ekleme ve analiz akışı kullanıcıyı uzun süre bekletmeyecek şekilde çalışmalıdır. \\
+FOG-03 & Bakım Kolaylığı & Kod yapısı ileride yeni ürün kategorileri, yeni modeller ve yeni kampanya türleri eklenebilecek şekilde düzenlenmelidir. \\
+FOG-04 & Genişletilebilirlik & Görüntü işleme, makine öğrenmesi ve optimizasyon modülleri ayrı yapılar olarak tasarlanmalı, gerektiğinde geliştirilebilir olmalıdır. \\
+FOG-05 & Güvenlik & Kullanıcı ve ürün verileri izinsiz erişime karşı korunabilecek şekilde tasarlanmalıdır. MVP aşamasında hassas veri minimum seviyede tutulmalıdır. \\
+FOG-06 & Tutarlılık & Uygulamadaki ekranlar aynı tasarım dili ve aynı veri formatıyla çalışmalıdır. \\
+FOG-07 & Anlaşılabilirlik & Yapay zekâ çıktıları kullanıcıya teknik ifadelerle değil, anlaşılır karar önerileriyle sunulmalıdır. \\
+FOG-08 & Test Edilebilirlik & Her modül ayrı ayrı test edilebilir olmalı; ürün ekleme, analiz, kampanya ve QR akışı ayrı test senaryolarıyla kontrol edilebilmelidir. \\
+FOG-09 & Platform Tutarlılığı & Web ve mobil istemciler aynı merkezi API sözleşmesini kullanmalı ve birinde yapılan değişiklik diğerinde görülebilmelidir. \\
+FOG-10 & Kimlik Güvenliği & Doğrulama kodları süreli ve tek kullanımlı olmalı; kayıt ve giriş uçları hız sınırı ve gerektiğinde bot doğrulamasıyla korunmalıdır. \\
+FOG-11 & Veri Ayrımı & Bir işletmenin ürün, ekip, kampanya ve kullanım verileri başka işletme tarafından okunamamalı veya değiştirilememelidir. \\
+\bottomrule
+\end{longtable}
+
+% -------------------------------------------------
+\section*{8. Veri Gereksinimleri}
+
+MVP aşamasında sistemin çalışması için minimum veri alanları aşağıdaki şekilde belirlenmiştir.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{4cm} p{4.4cm} p{6.4cm}}
+\toprule
+\textbf{Veri Alanı} & \textbf{Örnek Değer} & \textbf{Kullanım Amacı} \\
+\midrule
+Ürün adı & Lego Seti & Ürünü tanımlamak için kullanılır. \\
+Kategori & Oyuncak / Yapı Seti & Görsel analiz ve satış tahmini için kullanılır. \\
+Fiyat & 199 TL & Kampanya ve kâr hesabı için kullanılır. \\
+Maliyet & 90 TL & İndirim kararında minimum kârı korumak için kullanılır. \\
+Stok miktarı & 48 & Stok riski ve kampanya gerekliliğini hesaplamak için kullanılır. \\
+Fotoğraf kalite skoru & 78/100 & Satışa uygunluk ve kampanya önerisi için kullanılır. \\
+Satış potansiyeli & Orta-Yüksek & Kampanya kararını desteklemek için kullanılır. \\
+Stokta kalma riski & Yüksek & İndirim ve kampanya önerisinde kullanılır. \\
+Önerilen indirim & \%15 & Kampanya önerisi çıktısıdır. \\
+QR kupon kodu & LEGO15 & Kampanya takibi için kullanılır. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -------------------------------------------------
+\section*{9. Modül Bazlı Gereksinimler}
+
+\subsection*{9.1 Görüntü İşleme Modülü -- Ethem}
+
+\begin{itemize}
+    \item Ürün fotoğrafını uygulamadan alabilmelidir.
+    \item Fotoğraf kalite skoru üretebilmelidir.
+    \item Işık, netlik, ürün görünürlüğü ve arka plan gibi alt skorları çıkarabilmelidir.
+    \item Çıktıyı Beyza'nın makine öğrenmesi modülüne ve Eren'in optimizasyon modülüne aktarılabilir formatta vermelidir.
+    \item İlk MVP'de kural tabanlı skor üretimi yeterlidir; sonraki aşamalarda model tabanlı analiz eklenebilir.
+\end{itemize}
+
+\subsection*{9.2 Makine Öğrenmesi Modülü -- Beyza}
+
+\begin{itemize}
+    \item Ürün kategorisi, fiyat, maliyet, stok ve görsel kalite skorunu girdi olarak kullanabilmelidir.
+    \item Satış potansiyeli çıktısı üretebilmelidir.
+    \item Stokta kalma riski çıktısı üretebilmelidir.
+    \item Kampanya başarı ihtimali için temel bir tahmin üretebilmelidir.
+    \item İlk MVP'de sentetik veri veya basit karar fonksiyonu kullanılabilir; sonraki aşamada gerçek veriyle model geliştirilebilir.
+\end{itemize}
+
+\subsection*{9.3 Evrimsel Algoritma ve Karar Modülü -- Eren}
+
+\begin{itemize}
+    \item Görüntü işleme ve makine öğrenmesi modüllerinden gelen skorları girdi olarak alabilmelidir.
+    \item Fiyat, maliyet, stok ve satış potansiyeline göre kampanya önerisi oluşturabilmelidir.
+    \item Önerilen indirim oranını belirleyebilmelidir.
+    \item Kampanya saati, paylaşım saati ve platform önerisi üretebilmelidir.
+    \item İlk MVP'de basit karar fonksiyonu kullanılabilir; sonraki aşamada genetik algoritma veya çok amaçlı optimizasyon kullanılabilir.
+\end{itemize}
+
+% -------------------------------------------------
+\section*{10. Kabul Kriterleri}
+
+Kabul kriterleri, MVP'nin başarılı sayılabilmesi için karşılaması gereken minimum şartları ifade eder.
+
+\begin{longtable}{p{2.2cm} p{9.2cm} p{3.4cm}}
+\toprule
+\textbf{Kod} & \textbf{Kabul Kriteri} & \textbf{Durum} \\
+\midrule
+KK-01 & Kullanıcı ürün adı, fiyat, maliyet ve stok miktarı girebilmelidir. & Zorunlu \\
+KK-02 & Kullanıcı ürün fotoğrafı yükleyebilmelidir. & Zorunlu \\
+KK-03 & Sistem ürün fotoğrafı için kalite skoru gösterebilmelidir. & Zorunlu \\
+KK-04 & Sistem satış potansiyeli ve stokta kalma riski gösterebilmelidir. & Zorunlu \\
+KK-05 & Sistem önerilen indirim oranı ve kampanya saati üretebilmelidir. & Zorunlu \\
+KK-06 & Sistem sosyal medya için kampanya metni oluşturabilmelidir. & Zorunlu \\
+KK-07 & Sistem QR kupon kodu oluşturabilmelidir. & Zorunlu \\
+KK-08 & Sistem performans ekranında QR kullanım sayısı ve temel sonuçları gösterebilmelidir. & Zorunlu \\
+KK-09 & Ürün girişinden QR performans ekranına kadar demo akışı tek ürün üzerinden tamamlanabilmelidir. & Zorunlu \\
+KK-10 & Uygulama ekranları kullanıcı tarafından anlaşılır ve takip edilebilir olmalıdır. & Zorunlu \\
+KK-11 & Sistem, modüllerden gelen çıktıları ortak veri formatıyla işleyebilmelidir. & Zorunlu \\
+KK-12 & Uygulama ilk MVP aşamasında en az bir örnek ürün senaryosunu uçtan uca gösterebilmelidir. & Zorunlu \\
+KK-13 & Kullanıcı kayıt olup e-posta ve işletme telefonunu doğrulayabilmelidir. & Zorunlu \\
+KK-14 & Aynı işletme verileri web ve mobil istemciden erişilebilir olmalıdır. & Zorunlu \\
+KK-15 & Yönetici, düzenleyici ve görüntüleyici rollerinin yetkileri API tarafından uygulanmalıdır. & Zorunlu \\
+KK-16 & Ücretsiz plan limitleri işletme ekibi arasında ortak uygulanmalıdır. & Zorunlu \\
+KK-17 & Bir işletme başka işletmenin ürün veya kampanya verisine erişememelidir. & Zorunlu \\
+\bottomrule
+\end{longtable}
+
+% -------------------------------------------------
+\section*{11. Test Kontrol Listesi}
+
+\subsection*{Fonksiyonel Testler}
+
+\begin{itemize}
+    \item Ürün ekleme ekranı çalışıyor mu?
+    \item Ürün fotoğrafı yüklenebiliyor mu?
+    \item Fotoğraf kalite skoru gösteriliyor mu?
+    \item Satış potansiyeli ve stok riski gösteriliyor mu?
+    \item Kampanya önerisi oluşturuluyor mu?
+    \item Kampanya metni üretiliyor mu?
+    \item QR kupon kodu oluşturuluyor mu?
+    \item Performans ekranı görüntüleniyor mu?
+    \item Kayıt, giriş ve e-posta/telefon doğrulama akışları çalışıyor mu?
+    \item Plan limitleri ve ekip rolleri sunucu tarafında uygulanıyor mu?
+    \item Web ve mobil aynı hesap verisini gösterebiliyor mu?
+\end{itemize}
+
+\subsection*{Modül Testleri}
+
+\begin{itemize}
+    \item Görüntü işleme modülü beklenen formatta çıktı veriyor mu?
+    \item Makine öğrenmesi modülü satış potansiyeli ve stok riski çıktısı veriyor mu?
+    \item Karar modülü indirim, kampanya saati ve paylaşım saati öneriyor mu?
+    \item Üç modülün çıktıları ortak veri formatında birleşebiliyor mu?
+\end{itemize}
+
+\subsection*{Kullanıcı Akışı Testi}
+
+\begin{itemize}
+    \item Kullanıcı ürün ekleme ekranından başlayıp performans ekranına kadar ilerleyebiliyor mu?
+    \item Kullanıcı teknik bilgiye ihtiyaç duymadan kampanya önerisini anlayabiliyor mu?
+    \item Uygulama ekranları ürün, analiz, kampanya ve sonuç sırasını açık şekilde gösteriyor mu?
+\end{itemize}
+
+% -------------------------------------------------
+\section*{12. Sonuç}
+
+Bu gereksinimler ve kabul kriterleri dokümanı, EsnafOS AI projesinin ilk MVP sürümünü geliştirmek için temel referans olarak kullanılacaktır. Doküman, projenin kapsamını netleştirir, ekip üyelerinin teknik modüllerini birbirine bağlar ve MVP'nin hangi şartlarda başarılı sayılacağını tanımlar.
+
+Bu yapı sayesinde proje, yalnızca fikir aşamasında kalmayacak; yazılım mühendisliği sürecine uygun şekilde gereksinimleri belirlenmiş, sınırları çizilmiş ve test edilebilir web ve mobil uygulama prototipine dönüştürülebilecektir.
+
+\infobox{
+\textbf{MVP başarı ölçütü:} Kullanıcının bir ürünü sisteme ekleyip ürün fotoğrafı yükleyebilmesi, analiz sonucu alabilmesi, kampanya önerisi ve QR kupon oluşturabilmesi, ardından temel performans ekranını görebilmesidir.
+}
+
+\end{document}
+
