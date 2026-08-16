@@ -31,9 +31,9 @@ Oluşturma alanları:
 
 ```json
 {
-  "full_name": "Ahmet Yılmaz",
+  "full_name": "Demo Customer",
   "phone": "+905551112233",
-  "email": "ahmet@example.com",
+  "email": "demo.customer@example.com",
   "notes": "İsteğe bağlı not"
 }
 ```

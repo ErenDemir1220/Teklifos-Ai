@@ -181,7 +181,7 @@ def read_dashboard_today(
         ).all()
     )
     request_ids = {item.service_request_id for item in appointments}
-    requests = {
+    requests_by_id = {
         item.id: item
         for item in session.exec(
             select(ServiceRequest).where(
@@ -190,8 +190,8 @@ def read_dashboard_today(
             )
         ).all()
     } if request_ids else {}
-    customer_ids = {item.customer_id for item in requests.values()}
-    customers = {
+    customer_ids = {item.customer_id for item in requests_by_id.values()}
+    customers_by_id = {
         item.id: item
         for item in session.exec(
             select(Customer).where(
@@ -201,7 +201,7 @@ def read_dashboard_today(
         ).all()
     } if customer_ids else {}
     user_ids = {item.assigned_user_id for item in appointments}
-    users = {
+    users_by_id = {
         item.id: item
         for item in session.exec(
             select(UserAccount).where(UserAccount.id.in_(user_ids))
@@ -210,9 +210,9 @@ def read_dashboard_today(
 
     response: list[DashboardAppointmentRead] = []
     for appointment in appointments:
-        request = requests.get(appointment.service_request_id)
-        user = users.get(appointment.assigned_user_id)
-        customer = customers.get(request.customer_id) if request else None
+        request = requests_by_id.get(appointment.service_request_id)
+        user = users_by_id.get(appointment.assigned_user_id)
+        customer = customers_by_id.get(request.customer_id) if request else None
         if request is None or user is None or customer is None:
             continue
         response.append(

@@ -202,7 +202,7 @@ export function AuthScreen({ initialMode = 'login', contextMessage }: AuthScreen
                     value={displayName}
                     onChangeText={setDisplayName}
                     autoCapitalize="words"
-                    placeholder="Eren Demir"
+                    placeholder="Demo User"
                   />
                 </FormSection>
               ) : null}

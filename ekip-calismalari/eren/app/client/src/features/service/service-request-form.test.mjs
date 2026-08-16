@@ -11,9 +11,9 @@ import {
 
 const validDraft = {
   ...initialServiceRequestDraft,
-  fullName: '  Ahmet Yılmaz  ',
+  fullName: '  Demo Customer  ',
   phone: '+90 555 111 22 33',
-  email: ' ahmet@example.com ',
+  email: ' demo.customer@example.com ',
   brand: ' Apple ',
   model: ' iPhone 11 ',
   faultCategory: 'SCREEN_DAMAGE',
@@ -25,7 +25,7 @@ const validDraft = {
   preferredTime: '14:30',
 };
 
-test('Ahmet Yılmaz iPhone 11 ekran hasarı akışı üç adımda geçerlidir', () => {
+test('Demo Customer iPhone 11 ekran hasarı akışı üç adımda geçerlidir', () => {
   assert.equal(firstInvalidStep(validDraft), null);
   assert.deepEqual(validateServiceRequestStep(validDraft, 1), {});
   assert.deepEqual(validateServiceRequestStep(validDraft, 2), {});
@@ -34,9 +34,9 @@ test('Ahmet Yılmaz iPhone 11 ekran hasarı akışı üç adımda geçerlidir', 
 
 test('müşteri ve talep API gövdelerini normalize eder', () => {
   assert.deepStrictEqual(buildCustomerPayload(validDraft), {
-    full_name: 'Ahmet Yılmaz',
+    full_name: 'Demo Customer',
     phone: '+905551112233',
-    email: 'ahmet@example.com',
+    email: 'demo.customer@example.com',
     notes: null,
     whatsapp_consent: false,
     sms_consent: false,

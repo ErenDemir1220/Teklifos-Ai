@@ -183,7 +183,7 @@ export function ServiceRequestFormView({
                 onChangeText={(value) => update('fullName', value)}
                 editable={!submitting}
                 autoCapitalize="words"
-                placeholder="Ahmet Yılmaz"
+                placeholder="Demo Customer"
               />
               <ErrorText message={errors.fullName} />
             </View>
@@ -208,7 +208,7 @@ export function ServiceRequestFormView({
                 editable={!submitting}
                 autoCapitalize="none"
                 keyboardType="email-address"
-                placeholder="ahmet@example.com"
+                placeholder="demo.customer@example.com"
               />
               <ErrorText message={errors.email} />
             </View>

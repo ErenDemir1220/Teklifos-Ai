@@ -5493,9 +5493,9 @@ class AuthAndProductApiTests(unittest.TestCase):
         headers = self._headers(owner)
         other_headers = self._headers(other_owner)
         customer_payload = {
-            "full_name": "Ahmet Yılmaz",
+            "full_name": "Demo Customer",
             "phone": "+905551112233",
-            "email": "ahmet@example.com",
+            "email": "demo.customer@example.com",
             "notes": "Cihaz tesliminde aranacak.",
         }
         customer_headers = {
@@ -5601,7 +5601,7 @@ class AuthAndProductApiTests(unittest.TestCase):
         invalid_phone = self.client.post(
             "/api/v1/customers",
             headers=headers,
-            json={"full_name": "Ahmet Yılmaz", "phone": "05551112233"},
+            json={"full_name": "Demo Customer", "phone": "05551112233"},
         )
         self.assertEqual(422, invalid_phone.status_code, invalid_phone.text)
         self.assertEqual("VALIDATION_ERROR", invalid_phone.json()["error"]["code"])
@@ -5613,7 +5613,7 @@ class AuthAndProductApiTests(unittest.TestCase):
                 **self._headers(owner),
                 "Idempotency-Key": "customer-validation-0002",
             },
-            json={"full_name": "Ahmet Yılmaz", "phone": "+905551112244"},
+            json={"full_name": "Demo Customer", "phone": "+905551112244"},
         )
         self.assertEqual(201, customer.status_code, customer.text)
         invalid_request = self.client.post(

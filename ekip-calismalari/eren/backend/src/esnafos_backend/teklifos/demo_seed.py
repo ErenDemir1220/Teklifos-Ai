@@ -24,7 +24,7 @@ from .schemas import CustomerCreate, ServiceRequestCreate
 from .services import create_customer, create_service_request
 
 DEMO_EMAIL_ENV = "TEKLIFOS_DEMO_EMAIL"
-DEMO_PASSWORD_ENV = "TEKLIFOS_DEMO_PASSWORD"
+DEMO_PASSWORD_ENV = "TEKLIFOS_DEMO_PASSWORD"  # Environment variable name; secret-scan: allow
 DEFAULT_DEMO_EMAIL = "demo.teklifos@example.com"
 DEFAULT_BUSINESS_NAME = "Demo Teknik Servis"
 
@@ -196,7 +196,7 @@ def seed_demo_workspace(session: Session) -> dict[str, object]:
             owner.id,
             key="normal-iphone11",
             customer=CustomerCreate(
-                full_name="Ahmet Yılmaz",
+                full_name="Demo Customer",
                 phone="+905550000101",
                 email=None,
                 notes="Demo normal servis senaryosu.",
@@ -217,7 +217,7 @@ def seed_demo_workspace(session: Session) -> dict[str, object]:
             owner.id,
             key="battery-swelling",
             customer=CustomerCreate(
-                full_name="Zeynep Kaya",
+                full_name="Sample Customer",
                 phone="+905550000102",
                 email=None,
                 notes="Demo güvenlik riski senaryosu.",
@@ -239,7 +239,7 @@ def seed_demo_workspace(session: Session) -> dict[str, object]:
             owner.id,
             key="catalog-missing",
             customer=CustomerCreate(
-                full_name="Mert Demir",
+                full_name="Catalog-Free Customer",
                 phone="+905550000103",
                 email=None,
                 notes="Demo katalog dışı servis senaryosu.",
