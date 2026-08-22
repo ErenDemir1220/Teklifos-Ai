@@ -21,8 +21,8 @@ export function SectionTitle({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { flexShrink: 1, minWidth: 0, gap: spacing.sm },
-  eyebrow: { color: palette.accent, fontSize: 11, fontWeight: '900', letterSpacing: 1.4 },
-  title: { color: palette.ink, fontSize: 24, lineHeight: 30, fontWeight: '900' },
-  description: { color: palette.inkMuted, fontSize: 14, lineHeight: 21 },
+  wrapper: { flexShrink: 1, minWidth: 0, gap: spacing.xs },
+  eyebrow: { color: palette.inkMuted, fontSize: 11, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' },
+  title: { color: palette.ink, fontSize: 22, lineHeight: 28, fontWeight: '800' },
+  description: { color: palette.inkMuted, fontSize: 14, lineHeight: 20 },
 });

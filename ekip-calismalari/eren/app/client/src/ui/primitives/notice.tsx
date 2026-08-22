@@ -17,14 +17,14 @@ export function Notice({
 }
 
 const styles = StyleSheet.create({
-  notice: { padding: spacing.lg, borderRadius: radius.md, borderWidth: 1 },
-  info: { backgroundColor: palette.primarySoft, borderColor: palette.line },
-  warning: { backgroundColor: palette.warningSoft, borderColor: palette.line },
-  danger: { backgroundColor: palette.dangerSoft, borderColor: palette.line },
-  success: { backgroundColor: palette.successSoft, borderColor: palette.line },
-  text: { fontSize: 13, lineHeight: 19, fontWeight: '600' },
-  infoText: { color: palette.primaryDark },
-  warningText: { color: palette.warning },
-  dangerText: { color: palette.danger },
-  successText: { color: palette.success },
+  notice: { padding: spacing.md, borderRadius: radius.sm, borderWidth: 1 },
+  info: { backgroundColor: palette.primarySoft, borderColor: '#BFDBFE' },
+  warning: { backgroundColor: palette.warningSoft, borderColor: '#FDE68A' },
+  danger: { backgroundColor: palette.dangerSoft, borderColor: '#FECACA' },
+  success: { backgroundColor: palette.successSoft, borderColor: '#BBF7D0' },
+  text: { fontSize: 13, lineHeight: 18, fontWeight: '600' },
+  infoText: { color: palette.primary },
+  warningText: { color: '#B45309' },
+  dangerText: { color: '#B91C1C' },
+  successText: { color: '#15803D' },
 });

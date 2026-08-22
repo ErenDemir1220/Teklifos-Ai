@@ -14,7 +14,7 @@ export function Field({
         {...props}
         accessibilityLabel={props.accessibilityLabel ?? label}
         accessibilityHint={props.accessibilityHint ?? hint}
-        placeholderTextColor="#929A95"
+        placeholderTextColor="#94A3B8"
         style={[styles.input, props.multiline && styles.multiline, props.style]}
       />
       {hint ? <Text style={styles.hint}>{hint}</Text> : null}
@@ -23,19 +23,19 @@ export function Field({
 }
 
 const styles = StyleSheet.create({
-  wrapper: { gap: spacing.sm },
+  wrapper: { gap: spacing.xs },
   label: { color: palette.ink, fontWeight: '700', fontSize: 13 },
-  hint: { color: palette.inkMuted, fontSize: 12, lineHeight: 17 },
+  hint: { color: palette.inkMuted, fontSize: 12, lineHeight: 16 },
   input: {
-    minHeight: 48,
+    minHeight: 44,
     backgroundColor: palette.surface,
     borderWidth: 1,
     borderColor: palette.line,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
     color: palette.ink,
-    fontSize: 15,
+    fontSize: 14,
   },
-  multiline: { minHeight: 100, textAlignVertical: 'top' },
+  multiline: { minHeight: 88, textAlignVertical: 'top' },
 });

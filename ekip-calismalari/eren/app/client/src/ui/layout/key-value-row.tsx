@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: palette.line,
   },
-  label: { flex: 1, color: palette.inkMuted, fontSize: 12 },
-  value: { color: palette.ink, fontSize: 12, fontWeight: '900', textAlign: 'right' },
+  label: { flex: 1, color: palette.inkMuted, fontSize: 13 },
+  value: { color: palette.ink, fontSize: 13, fontWeight: '700', textAlign: 'right' },
 });

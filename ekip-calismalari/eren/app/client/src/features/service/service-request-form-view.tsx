@@ -140,7 +140,7 @@ export function ServiceRequestFormView({
           title="Salt okunur erişim"
           description="Görüntüleyici rolü kayıtları inceleyebilir; yeni talebi yönetici veya servis çalışanı oluşturabilir."
         />
-        <Notice>Bu işletmede yeni kayıt oluşturma yetkin bulunmuyor.</Notice>
+        <Notice>Bu işletmede yeni kayıt oluşturma yetkiniz bulunmuyor.</Notice>
       </Card>
     );
   }
@@ -149,15 +149,15 @@ export function ServiceRequestFormView({
     <Card>
       <SectionTitle
         eyebrow="YENİ SERVİS TALEBİ"
-        title="Müşteri kaydından talebe, tek akış"
-        description="Zorunlu bilgileri üç kısa adımda tamamla. Kayıt gönderilirken aynı işlem ikinci kez oluşturulmaz."
+        title="Yeni servis talebi oluştur"
+        description="Müşteri, cihaz ve arıza bilgilerini girerek yeni servis kaydı oluşturun."
       />
 
-      <ActionRow accessibilityRole="tablist">
+      <ActionRow accessibilityRole="tablist" gap="sm">
         {[
           [1, 'Müşteri ve cihaz'],
-          [2, 'Arıza ve güvenlik'],
-          [3, 'Tercih ve kontrol'],
+          [2, 'Arıza bilgileri'],
+          [3, 'Kontrol ve kayıt'],
         ].map(([number, label]) => (
           <Button
             key={number}
@@ -183,7 +183,7 @@ export function ServiceRequestFormView({
                 onChangeText={(value) => update('fullName', value)}
                 editable={!submitting}
                 autoCapitalize="words"
-                placeholder="Demo Customer"
+                placeholder="Örn. Ayşe Kaya"
               />
               <ErrorText message={errors.fullName} />
             </View>
@@ -194,7 +194,7 @@ export function ServiceRequestFormView({
                 onChangeText={(value) => update('phone', value)}
                 editable={!submitting}
                 keyboardType="phone-pad"
-                placeholder="+905551112233"
+                placeholder="05xx xxx xx xx"
               />
               <ErrorText message={errors.phone} />
             </View>
@@ -208,7 +208,7 @@ export function ServiceRequestFormView({
                 editable={!submitting}
                 autoCapitalize="none"
                 keyboardType="email-address"
-                placeholder="demo.customer@example.com"
+                placeholder="ornek@firma.com"
               />
               <ErrorText message={errors.email} />
             </View>
@@ -218,7 +218,7 @@ export function ServiceRequestFormView({
                 value={draft.customerNotes}
                 onChangeText={(value) => update('customerNotes', value)}
                 editable={!submitting}
-                placeholder="İsteğe bağlı not"
+                placeholder="Teslimat veya ek servis notu..."
               />
             </View>
           </View>
@@ -249,7 +249,7 @@ export function ServiceRequestFormView({
                 value={draft.brand}
                 onChangeText={(value) => update('brand', value)}
                 editable={!submitting}
-                placeholder="Apple"
+                placeholder="Örn. Apple"
               />
               <ErrorText message={errors.brand} />
             </View>
@@ -259,7 +259,7 @@ export function ServiceRequestFormView({
                 value={draft.model}
                 onChangeText={(value) => update('model', value)}
                 editable={!submitting}
-                placeholder="iPhone 11"
+                placeholder="Örn. iPhone 11"
               />
               <ErrorText message={errors.model} />
             </View>
@@ -270,7 +270,7 @@ export function ServiceRequestFormView({
             onChangeText={(value) => update('serialNumber', value)}
             editable={!submitting}
             autoCapitalize="characters"
-            placeholder="İsteğe bağlı"
+            placeholder="Varsa giriniz"
           />
         </FormSection>
       ) : null}
@@ -296,7 +296,7 @@ export function ServiceRequestFormView({
             onChangeText={(value) => update('description', value)}
             editable={!submitting}
             multiline
-            placeholder="Cihaz düştükten sonra ekran görüntü vermiyor..."
+            placeholder="Örn. Cihaz düştükten sonra ekranda görüntü gelmiyor..."
           />
           <ErrorText message={errors.description} />
 
@@ -359,7 +359,7 @@ export function ServiceRequestFormView({
                 value={draft.preferredDate}
                 onChangeText={(value) => update('preferredDate', value)}
                 editable={!submitting}
-                placeholder="2026-08-06"
+                placeholder="2026-08-25"
                 hint="İsteğe bağlı · YYYY-AA-GG"
               />
               <ErrorText message={errors.preferredDate} />
@@ -432,7 +432,6 @@ export function ServiceRequestFormView({
 
           <ErrorText message={errors.preferredNotificationChannel} />
 
-
           <View style={styles.reviewBox}>
             <Text style={styles.groupTitle}>Kayıt özeti</Text>
             <KeyValueRow label="Müşteri" value={draft.fullName || '—'} />
@@ -454,10 +453,10 @@ export function ServiceRequestFormView({
       {success ? (
         <View style={styles.stack}>
           <Notice kind="success">
-            Talep kaydedildi. Takip kodu: {success.tracking_code}
+            Talep başarıyla kaydedildi. Takip kodu: {success.tracking_code}
           </Notice>
           <Button
-            title="Talep fotoğrafını ekle"
+            title="Talep fotoğrafı ekle"
             onPress={() => onOpenMedia(success)}
             disabled={submitting}
             variant="secondary"
@@ -465,7 +464,7 @@ export function ServiceRequestFormView({
         </View>
       ) : null}
 
-      <ActionRow style={styles.actions}>
+      <ActionRow style={styles.actions} gap="sm">
         {step > 1 ? (
           <Button
             title="Geri"
@@ -491,27 +490,27 @@ export function ServiceRequestFormView({
 
 const styles = StyleSheet.create({
   stack: { gap: spacing.md },
-  groupTitle: { color: palette.ink, fontSize: 15, fontWeight: '900' },
-  columns: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg },
+  groupTitle: { color: palette.ink, fontSize: 14, fontWeight: '700' },
+  columns: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   column: { flex: 1, minWidth: 220, gap: spacing.xs },
   choiceGrid: { gap: spacing.sm },
   question: {
     gap: spacing.sm,
-    padding: spacing.lg,
+    padding: spacing.md,
     borderWidth: 1,
     borderColor: palette.line,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     backgroundColor: palette.surface,
   },
-  questionLabel: { color: palette.ink, fontSize: 13, fontWeight: '800' },
-  errorText: { color: palette.danger, fontSize: 12, fontWeight: '700' },
+  questionLabel: { color: palette.ink, fontSize: 13, fontWeight: '700' },
+  errorText: { color: palette.danger, fontSize: 12, fontWeight: '600' },
   reviewBox: {
     gap: spacing.md,
-    padding: spacing.lg,
+    padding: spacing.md,
     borderWidth: 1,
     borderColor: palette.line,
-    borderRadius: radius.md,
-    backgroundColor: palette.surface,
+    borderRadius: radius.sm,
+    backgroundColor: palette.surfaceStrong,
   },
   actions: { justifyContent: 'flex-end' },
 });

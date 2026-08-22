@@ -60,22 +60,22 @@ export function ServiceDashboard({
 }) {
   const customersById = new Map(customers.map((customer) => [customer.id, customer]));
   const revenueLabel = summary?.revenue_kind === 'actual'
-    ? 'BUGÜN GERÇEKLEŞEN GELİR'
+    ? 'BUGÜNKÜ GELİR'
     : summary?.revenue_kind === 'estimated'
-      ? 'BUGÜN TAHMİNİ GELİR'
-      : 'BUGÜN GELİR';
+      ? 'BUGÜNKÜ TAHMİNİ GELİR'
+      : 'BUGÜNKÜ GELİR';
 
   return (
     <Card>
       <View style={styles.titleRow}>
         <SectionTitle
           eyebrow="DASHBOARD"
-          title="Servis merkezinin güncel görünümü"
-          description="Talep, randevu, iş emri ve gelir göstergeleri doğrudan bu işletmenin güncel kayıtlarından hesaplanır."
+          title="Servis operasyonları"
+          description="Talepleri, iş emirlerini ve günlük operasyon durumunu tek ekrandan takip edin."
         />
-        <ActionRow>
+        <ActionRow gap="sm">
           <Button title="QR Tara" onPress={() => router.push('/scan' as any)} disabled={loading} variant="secondary" />
-          <Button title="Yeni Talep Oluştur" onPress={onNewRequest} disabled={loading} />
+          <Button title="Yeni Talep" onPress={onNewRequest} disabled={loading} />
         </ActionRow>
       </View>
 
@@ -90,20 +90,28 @@ export function ServiceDashboard({
         </View>
       ) : requests.length === 0 && summary.today_appointments === 0 ? (
         <EmptyState
-          message="Henüz müşteri veya servis talebi bulunmuyor. İlk gerçek kaydı oluşturarak başlayabilirsin."
-          actionTitle="İlk talebi oluştur"
+          message="Henüz kayıtlı servis talebi bulunmuyor. Yeni servis talebi oluşturarak başlayabilirsiniz."
+          actionTitle="Yeni servis talebi oluştur"
           onAction={onNewRequest}
         />
       ) : (
         <>
           <MetricGrid>
-            <Metric label="BUGÜNKÜ RANDEVU" value={summary.today_appointments} />
-            <Metric label="BEKLEYEN TALEP" value={summary.pending_requests} accent />
-            <Metric label="TEKLİF GÖNDERİLDİ" value={summary.quotations_sent} />
-            <Metric label="DEVAM EDEN İŞ" value={summary.in_progress_jobs} />
-            <Metric label="TAMAMLANAN İŞ" value={summary.completed_jobs} />
-            <Metric label={revenueLabel} value={currency(summary.revenue_amount)} accent />
+            <Metric label="BEKLEYEN TALEPLER" value={summary.pending_requests} />
+            <Metric label="DEVAM EDEN İŞLER" value={summary.in_progress_jobs} />
+            <Metric label="TAMAMLANAN İŞLER" value={summary.completed_jobs} />
+            <Metric label={revenueLabel} value={currency(summary.revenue_amount)} />
           </MetricGrid>
+
+          <View style={styles.secondaryStatsRow}>
+            <Text style={styles.secondaryStatItem}>
+              Bugünkü randevu: <Text style={styles.secondaryStatBold}>{summary.today_appointments}</Text>
+            </Text>
+            <Text style={styles.secondaryStatDivider}>•</Text>
+            <Text style={styles.secondaryStatItem}>
+              Gönderilen teklif: <Text style={styles.secondaryStatBold}>{summary.quotations_sent}</Text>
+            </Text>
+          </View>
 
           <View style={styles.list}>
             <Text style={styles.listTitle}>Yaklaşan randevular</Text>
@@ -119,7 +127,7 @@ export function ServiceDashboard({
                       {appointment.tracking_code}
                     </Text>
                   </View>
-                  <StatusBadge tone="info">PLANLANDI</StatusBadge>
+                  <StatusBadge tone="info">Planlandı</StatusBadge>
                 </View>
               ))
             ) : (
@@ -142,22 +150,15 @@ export function ServiceDashboard({
                   </Text>
                 </View>
                 <View style={styles.requestActions}>
-                  {request.urgent_requested ? <StatusBadge tone="warning">ACİL</StatusBadge> : null}
+                  {request.urgent_requested ? <StatusBadge tone="warning">Acil</StatusBadge> : null}
                   <StatusBadge tone={request.status === 'COMPLETED' ? 'success' : request.status === 'REJECTED' || request.status === 'CANCELLED' ? 'danger' : 'info'}>
                     {requestStatusLabels[request.status]}
                   </StatusBadge>
                   <Button
-                    title="Analiz ve teklif"
+                    title="Detay"
                     onPress={() => onOpenQuotation(request)}
                     disabled={loading}
                     variant="secondary"
-                    compact
-                  />
-                  <Button
-                    title="Fotoğraf ve kalite"
-                    onPress={() => onOpenMedia(request)}
-                    disabled={loading}
-                    variant="ghost"
                     compact
                   />
                 </View>
@@ -169,14 +170,10 @@ export function ServiceDashboard({
 
       {summary?.revenue_kind === 'estimated' ? (
         <Notice kind="info">
-          Gelir değeri bugünkü planlı randevuların son tekliflerinden hesaplanan tahmindir;
-          tamamlanan iş kaydı oluştuğunda gerçekleşen gelir gösterilir.
+          Gelir göstergesi bugünkü planlı randevuların onaylanmış teklif tutarlarından hesaplanan tahmindir;
+          iş tamamlandığında kesinleşmiş ciroya dönüşür.
         </Notice>
-      ) : (
-        <Notice>
-          Dashboard yalnızca kaydedilmiş operasyon verilerini gösterir; sahte sayaç kullanılmaz.
-        </Notice>
-      )}
+      ) : null}
     </Card>
   );
 }
@@ -189,22 +186,42 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.lg,
   },
+  secondaryStatsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.sm,
+    marginTop: -spacing.xs,
+  },
+  secondaryStatItem: {
+    color: palette.inkMuted,
+    fontSize: 13,
+  },
+  secondaryStatBold: {
+    color: palette.ink,
+    fontWeight: '700',
+  },
+  secondaryStatDivider: {
+    color: palette.line,
+    fontSize: 12,
+  },
   list: { gap: spacing.md },
   loadState: { alignItems: 'flex-start', gap: spacing.md },
-  listTitle: { color: palette.ink, fontSize: 16, fontWeight: '900' },
+  listTitle: { color: palette.ink, fontSize: 15, fontWeight: '700' },
   requestRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.md,
-    padding: spacing.lg,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
     borderWidth: 1,
     borderColor: palette.line,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     backgroundColor: palette.surface,
   },
-  requestCopy: { flex: 1, minWidth: 0, gap: spacing.xs },
+  requestCopy: { flex: 1, minWidth: 200, gap: 2 },
   requestActions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -212,6 +229,6 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     gap: spacing.sm,
   },
-  requestTitle: { color: palette.ink, fontSize: 14, fontWeight: '900' },
-  requestDetail: { color: palette.inkMuted, fontSize: 12, lineHeight: 17 },
+  requestTitle: { color: palette.ink, fontSize: 14, fontWeight: '700' },
+  requestDetail: { color: palette.inkMuted, fontSize: 12, lineHeight: 16 },
 });

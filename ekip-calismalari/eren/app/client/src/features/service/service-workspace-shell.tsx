@@ -51,7 +51,7 @@ export function ServiceAccountHeader({
     <View style={styles.header}>
       <Brand />
       <View style={styles.headerRight}>
-        <View>
+        <View style={styles.userInfo}>
           <Text style={styles.userName}>{account.display_name}</Text>
           <Text style={styles.userEmail}>{account.email}</Text>
         </View>
@@ -74,9 +74,9 @@ export function ServiceWorkspaceSwitcher({
 }) {
   if (account.workspaces.length <= 1) return null;
   return (
-    <Card>
+    <Card style={styles.switcherCard}>
       <Text style={styles.miniLabel}>AKTİF İŞLETME</Text>
-      <ActionRow>
+      <ActionRow gap="sm">
         {account.workspaces.map((workspace) => (
           <Button
             key={workspace.id}
@@ -94,17 +94,13 @@ export function ServiceWorkspaceSwitcher({
 
 export function ServiceWorkspaceHero({ workspace }: { workspace: Workspace }) {
   return (
-    <View style={styles.hero}>
-      <View style={styles.heroCopy}>
-        <Text style={styles.eyebrow}>AKTİF TEKNİK SERVİS</Text>
-        <Text style={styles.title}>{workspace.name}</Text>
-        <Text style={styles.description}>
-          Müşteri taleplerini, servis işlerini ve ekip erişimini tek işletme alanından yönet.
-        </Text>
+    <View style={styles.contextBar}>
+      <View style={styles.contextInfo}>
+        <Text style={styles.contextLabel}>AKTİF İŞLETME</Text>
+        <Text style={styles.contextTitle}>{workspace.name}</Text>
       </View>
       <View style={styles.badges}>
-        <StatusBadge tone="success">{roleLabels[workspace.role]}</StatusBadge>
-        <StatusBadge tone="warning">{workspace.plan_code.toUpperCase()} PLAN</StatusBadge>
+        <StatusBadge tone="primary">{roleLabels[workspace.role]}</StatusBadge>
       </View>
     </View>
   );
@@ -136,32 +132,37 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     alignItems: 'center',
-    gap: spacing.lg,
+    gap: spacing.md,
+    paddingBottom: spacing.xs,
   },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
-  userName: { color: palette.ink, fontSize: 14, fontWeight: '900', textAlign: 'right' },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  userInfo: { alignItems: 'flex-end', gap: 1 },
+  userName: { color: palette.ink, fontSize: 13, fontWeight: '700', textAlign: 'right' },
   userEmail: { color: palette.inkMuted, fontSize: 11, textAlign: 'right' },
-  miniLabel: { color: palette.inkMuted, fontSize: 11, fontWeight: '900', letterSpacing: 1.2 },
-  hero: {
+  miniLabel: { color: palette.inkMuted, fontSize: 11, fontWeight: '700', letterSpacing: 0.8 },
+  switcherCard: { padding: spacing.md, gap: spacing.sm },
+  contextBar: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     alignItems: 'center',
-    gap: spacing.xl,
-    padding: spacing.xl,
-    borderRadius: radius.lg,
-    backgroundColor: palette.primaryDark,
-  },
-  heroCopy: { flex: 1, minWidth: 240, gap: spacing.sm },
-  eyebrow: { color: palette.accent, fontSize: 11, fontWeight: '900', letterSpacing: 1.4 },
-  title: { color: palette.white, fontSize: 30, fontWeight: '900' },
-  description: { color: palette.primarySoft, fontSize: 14, lineHeight: 21, maxWidth: 650 },
-  badges: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  navigation: {
-    padding: spacing.sm,
+    gap: spacing.md,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    borderRadius: radius.md,
     borderWidth: 1,
     borderColor: palette.line,
-    borderRadius: radius.md,
-    backgroundColor: palette.surfaceStrong,
+    backgroundColor: palette.surface,
+  },
+  contextInfo: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  contextLabel: { color: palette.inkMuted, fontSize: 11, fontWeight: '700', letterSpacing: 0.8 },
+  contextTitle: { color: palette.ink, fontSize: 15, fontWeight: '800' },
+  badges: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  navigation: {
+    padding: spacing.xs,
+    borderWidth: 1,
+    borderColor: palette.line,
+    borderRadius: radius.sm,
+    backgroundColor: palette.surface,
   },
 });

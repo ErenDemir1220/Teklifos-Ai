@@ -6,16 +6,18 @@ import { palette, radius, spacing } from '../theme';
 export function Metric({
   label,
   value,
-  accent = false,
+  subtitle,
 }: {
   label: string;
   value: ReactNode;
   accent?: boolean;
+  subtitle?: string;
 }) {
   return (
-    <View style={[styles.metric, accent && styles.accent]}>
+    <View style={styles.metric}>
       <Text style={styles.label}>{label}</Text>
-      <Text style={[styles.value, accent && styles.accentValue]}>{value}</Text>
+      <Text style={styles.value}>{value}</Text>
+      {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
     </View>
   );
 }
@@ -23,14 +25,15 @@ export function Metric({
 const styles = StyleSheet.create({
   metric: {
     flex: 1,
-    minWidth: 120,
+    minWidth: 140,
     gap: spacing.xs,
     padding: spacing.lg,
     borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: palette.line,
     backgroundColor: palette.surface,
   },
-  accent: { backgroundColor: palette.primary },
-  label: { color: palette.inkMuted, fontSize: 11, fontWeight: '700' },
-  value: { color: palette.ink, fontSize: 20, fontWeight: '900' },
-  accentValue: { color: palette.white },
+  label: { color: palette.inkMuted, fontSize: 12, fontWeight: '700', letterSpacing: 0.5 },
+  value: { color: palette.ink, fontSize: 26, fontWeight: '800' },
+  subtitle: { color: palette.inkMuted, fontSize: 11, marginTop: 2 },
 });
