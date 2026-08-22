@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Account, Workspace } from '@/api/types';
 import {
@@ -6,8 +6,6 @@ import {
   Brand,
   Button,
   Card,
-  SegmentedControl,
-  StatusBadge,
 } from '@/ui/components';
 import { palette, radius, spacing } from '@/ui/theme';
 
@@ -96,11 +94,8 @@ export function ServiceWorkspaceHero({ workspace }: { workspace: Workspace }) {
   return (
     <View style={styles.contextBar}>
       <View style={styles.contextInfo}>
-        <Text style={styles.contextLabel}>AKTİF İŞLETME</Text>
         <Text style={styles.contextTitle}>{workspace.name}</Text>
-      </View>
-      <View style={styles.badges}>
-        <StatusBadge tone="primary">{roleLabels[workspace.role]}</StatusBadge>
+        <Text style={styles.contextLabel}>Aktif işletme</Text>
       </View>
     </View>
   );
@@ -116,13 +111,29 @@ export function ServiceNavigation({
   onChange(view: ServiceWorkspaceView): void;
 }) {
   return (
-    <SegmentedControl
-      value={activeView}
-      options={navigationItems}
-      disabled={disabled}
-      onChange={onChange}
-      style={styles.navigation}
-    />
+    <View style={styles.tabNavContainer} accessibilityRole="tablist">
+      {navigationItems.map((item) => {
+        const selected = item.value === activeView;
+        return (
+          <Pressable
+            key={item.value}
+            disabled={disabled}
+            onPress={() => onChange(item.value)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected }}
+            style={({ pressed }) => [
+              styles.tabItem,
+              selected && styles.tabItemActive,
+              pressed && styles.tabItemPressed,
+            ]}>
+            <Text style={[styles.tabLabel, selected && styles.tabLabelActive]}>
+              {item.label}
+            </Text>
+            {selected ? <View style={styles.activeIndicator} /> : null}
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
@@ -142,27 +153,49 @@ const styles = StyleSheet.create({
   miniLabel: { color: palette.inkMuted, fontSize: 11, fontWeight: '700', letterSpacing: 0.8 },
   switcherCard: { padding: spacing.md, gap: spacing.sm },
   contextBar: {
+    paddingVertical: spacing.xs,
+  },
+  contextInfo: { gap: 1 },
+  contextTitle: { color: palette.ink, fontSize: 16, fontWeight: '800' },
+  contextLabel: { color: palette.inkMuted, fontSize: 12, fontWeight: '500' },
+  tabNavContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    gap: spacing.md,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    borderRadius: radius.md,
-    borderWidth: 1,
-    borderColor: palette.line,
-    backgroundColor: palette.surface,
+    borderBottomWidth: 1,
+    borderBottomColor: palette.line,
+    gap: spacing.xs,
+    paddingBottom: 0,
   },
-  contextInfo: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  contextLabel: { color: palette.inkMuted, fontSize: 11, fontWeight: '700', letterSpacing: 0.8 },
-  contextTitle: { color: palette.ink, fontSize: 15, fontWeight: '800' },
-  badges: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  navigation: {
-    padding: spacing.xs,
-    borderWidth: 1,
-    borderColor: palette.line,
+  tabItem: {
+    position: 'relative',
+    paddingVertical: spacing.sm + 2,
+    paddingHorizontal: spacing.md,
     borderRadius: radius.sm,
-    backgroundColor: palette.surface,
+    backgroundColor: 'transparent',
+  },
+  tabItemActive: {
+    backgroundColor: 'transparent',
+  },
+  tabItemPressed: {
+    backgroundColor: '#F1F5F9',
+  },
+  tabLabel: {
+    color: '#475569',
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  tabLabelActive: {
+    color: '#1E3A8A',
+    fontWeight: '600',
+  },
+  activeIndicator: {
+    position: 'absolute',
+    bottom: -1,
+    left: spacing.md,
+    right: spacing.md,
+    height: 2,
+    backgroundColor: '#1E3A8A',
+    borderRadius: 1,
   },
 });

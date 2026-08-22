@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { ServiceRequest } from '@/api/types';
 import {
@@ -153,24 +153,55 @@ export function ServiceRequestFormView({
         description="Müşteri, cihaz ve arıza bilgilerini girerek yeni servis kaydı oluşturun."
       />
 
-      <ActionRow accessibilityRole="tablist" gap="sm">
-        {[
+      <View style={styles.stepperContainer} accessibilityRole="tablist">
+        {([
           [1, 'Müşteri ve cihaz'],
           [2, 'Arıza bilgileri'],
           [3, 'Kontrol ve kayıt'],
-        ].map(([number, label]) => (
-          <Button
-            key={number}
-            title={`${number}. ${label}`}
-            onPress={() => setStep(number as 1 | 2 | 3)}
-            variant={step === number ? 'primary' : 'ghost'}
-            compact
-            disabled={submitting}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: step === number }}
-          />
-        ))}
-      </ActionRow>
+        ] as const).map(([number, label], index) => {
+          const isActive = step === number;
+          const isCompleted = step > number;
+          return (
+            <View key={number} style={styles.stepWrapper}>
+              {index > 0 ? <Text style={styles.stepDivider}>—</Text> : null}
+              <Pressable
+                onPress={() => setStep(number as 1 | 2 | 3)}
+                disabled={submitting}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: isActive }}
+                style={({ pressed }) => [
+                  styles.stepButton,
+                  isActive && styles.stepButtonActive,
+                  pressed && styles.stepButtonPressed,
+                ]}>
+                <View
+                  style={[
+                    styles.stepBadge,
+                    isActive && styles.stepBadgeActive,
+                    isCompleted && styles.stepBadgeCompleted,
+                  ]}>
+                  <Text
+                    style={[
+                      styles.stepBadgeText,
+                      isActive && styles.stepBadgeTextActive,
+                      isCompleted && styles.stepBadgeTextCompleted,
+                    ]}>
+                    {isCompleted ? '✓' : number}
+                  </Text>
+                </View>
+                <Text
+                  style={[
+                    styles.stepText,
+                    isActive && styles.stepTextActive,
+                    isCompleted && styles.stepTextCompleted,
+                  ]}>
+                  {label}
+                </Text>
+              </Pressable>
+            </View>
+          );
+        })}
+      </View>
 
       {step === 1 ? (
         <FormSection>
@@ -513,4 +544,73 @@ const styles = StyleSheet.create({
     backgroundColor: palette.surfaceStrong,
   },
   actions: { justifyContent: 'flex-end' },
+  stepperContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.xs,
+  },
+  stepWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  stepDivider: {
+    color: '#CBD5E1',
+    fontSize: 14,
+    marginHorizontal: spacing.xs,
+  },
+  stepButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs + 2,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: spacing.sm,
+    borderRadius: radius.sm,
+  },
+  stepButtonActive: {
+    backgroundColor: '#EFF6FF',
+  },
+  stepButtonPressed: {
+    backgroundColor: '#F1F5F9',
+  },
+  stepBadge: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: '#F1F5F9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepBadgeActive: {
+    backgroundColor: '#1E3A8A',
+  },
+  stepBadgeCompleted: {
+    backgroundColor: '#DCFCE7',
+  },
+  stepBadgeText: {
+    color: '#64748B',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  stepBadgeTextActive: {
+    color: '#FFFFFF',
+  },
+  stepBadgeTextCompleted: {
+    color: '#15803D',
+  },
+  stepText: {
+    color: '#64748B',
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  stepTextActive: {
+    color: '#1E3A8A',
+    fontWeight: '700',
+  },
+  stepTextCompleted: {
+    color: '#0F172A',
+    fontWeight: '600',
+  },
 });

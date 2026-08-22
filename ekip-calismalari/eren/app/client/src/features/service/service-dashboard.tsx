@@ -131,7 +131,9 @@ export function ServiceDashboard({
                 </View>
               ))
             ) : (
-              <Notice>Yaklaşan randevu bulunmuyor.</Notice>
+              <View style={styles.emptyStateBox}>
+                <Text style={styles.emptyStateText}>Yaklaşan randevu bulunmuyor.</Text>
+              </View>
             )}
           </View>
 
@@ -231,4 +233,16 @@ const styles = StyleSheet.create({
   },
   requestTitle: { color: palette.ink, fontSize: 14, fontWeight: '700' },
   requestDetail: { color: palette.inkMuted, fontSize: 12, lineHeight: 16 },
+  emptyStateBox: {
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    borderWidth: 1,
+    borderColor: palette.line,
+    borderRadius: radius.sm,
+    backgroundColor: palette.surface,
+  },
+  emptyStateText: {
+    color: palette.inkMuted,
+    fontSize: 13,
+  },
 });
